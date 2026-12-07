@@ -15,7 +15,7 @@ header h1{font-size:16px;font-weight:700;color:#e4547a}
 main{flex:1;overflow:hidden;position:relative;display:flex;flex-direction:column}
 #scrollBox{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:20px 16px 60px}
 #viewport{transition:font-size .3s}
-.sentence{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 4px;margin:14px auto;max-width:100%;transition:all .45s cubic-bezier(.4,0,.2,1);opacity:.55;transform:scale(.78);cursor:pointer;padding:8px 12px;border-radius:14px}
+.sentence{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 4px;margin:14px auto;max-width:100%;transition:all .45s cubic-bezier(.4,0,.2,1);opacity:.55;transform:scale(.78);cursor:pointer;padding:8px 12px;border-radius:14px;-webkit-user-select:none;user-select:none}
 .sentence.done{opacity:.35;transform:scale(.72)}
 .sentence.active{opacity:1;transform:scale(1.08);z-index:2}
 .sentence.next{opacity:.55;transform:scale(.75)}
@@ -34,9 +34,11 @@ body.clean #scrollBox{padding-bottom:60px}
 #exitFs{position:fixed;top:12px;right:12px;z-index:9999;background:rgba(0,0,0,.6);color:#fff;border:none;padding:8px 14px;border-radius:8px;font-size:13px;display:none;cursor:pointer;min-height:44px}
 #sentenceList{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(255,255,255,.97);z-index:999;overflow-y:auto;padding:20px 16px;display:none}
 #sentenceList h3{color:#e4547a;margin-bottom:14px;font-size:16px}
-#sentenceList div{padding:12px 14px;border-radius:10px;margin-bottom:8px;cursor:pointer;font-size:15px;border:1px solid rgba(0,0,0,.06)}
-#sentenceList div:hover{background:rgba(228,84,122,.1)}
-#sentenceList div.cur{background:rgba(228,84,122,.15);font-weight:700}
+#sentenceList .item{padding:12px 14px;border-radius:10px;margin-bottom:8px;cursor:pointer;font-size:15px;border:1px solid rgba(0,0,0,.06)}
+#sentenceList .item.cur{background:rgba(228,84,122,.15);font-weight:700}
+#sentenceList .confirm-bar{position:sticky;bottom:0;background:rgba(255,255,255,.95);padding:12px 0 0;display:flex;gap:10px;justify-content:center;backdrop-filter:blur(10px)}
+#sentenceList .confirm-bar button{background:#e4547a;color:#fff;border:none;padding:10px 24px;border-radius:10px;font-size:15px;font-weight:600;min-height:44px;cursor:pointer}
+#sentenceList .confirm-bar button.cancel{background:rgba(0,0,0,.15)}
 @media screen and (orientation:landscape){
  #scrollBox{padding-bottom:20px !important;}
  .sentence{margin:8px auto;}
@@ -49,8 +51,8 @@ body.clean #scrollBox{padding-bottom:60px}
 <header>
 <h1>🎡 东方游乐花园</h1>
 <div class="header-btns">
-<button onclick="toggleClean()" id="cleanBtn">🧹</button>
-<button onclick="openList()">☰</button>
+<button onclick="event.stopPropagation();toggleClean()">🧹</button>
+<button onclick="event.stopPropagation();openList()">☰</button>
 </div>
 </header>
 
@@ -59,10 +61,10 @@ body.clean #scrollBox{padding-bottom:60px}
 </main>
 
 <footer>
-<button id="playBtn" onclick="togglePlay()">▶ 播放</button>
-<button class="sec" onclick="prev()">◀</button>
-<button class="sec" onclick="next()">▶</button>
-<button class="sec" onclick="changeRate()">速度 <span id="rateLabel">1x</span></button>
+<button id="playBtn" onclick="event.stopPropagation();togglePlay()">▶ 播放</button>
+<button class="sec" onclick="event.stopPropagation();prev()">◀</button>
+<button class="sec" onclick="event.stopPropagation();next()">▶</button>
+<button class="sec" onclick="event.stopPropagation();changeRate()">速度 <span id="rateLabel">1x</span></button>
 </footer>
 
 <button id="exitFs" onclick="exitFullscreen()">✕ 退出全屏</button>
@@ -91,7 +93,7 @@ var data=[
 {text:"我依依不舍地回家了。",py:["wǒ","yī","yī","bù","shě","de","huí","jiā","le"]}
 ];
 
-var cur=0,playing=false,rate=1,cleanMode=false,voices=[],timer=null,fallbackTimer=null,utter=null;
+var cur=0,playing=false,rate=1,cleanMode=false,selectedIdx=null;
 var rates=[0.4,0.6,0.8,1,1.3,1.6,2];
 var rateIdx=3;
 var scrollBox=document.getElementById('scrollBox');
@@ -99,7 +101,7 @@ var viewport=document.getElementById('viewport');
 var playBtn=document.getElementById('playBtn');
 var bar=document.getElementById('bar');
 var baseFs=parseFloat(getComputedStyle(viewport).fontSize)||18;
-var scale=1;
+var scale=1,fallbackTimer=null,advanceLock=false;
 
 function build(){
  viewport.innerHTML='';
@@ -113,7 +115,10 @@ function build(){
    var hz=document.createElement('span');hz.className='hz';hz.textContent=ch;
    u.appendChild(py);u.appendChild(hz);s.appendChild(u);
   });
-  s.onclick=function(){cur=i;render();if(playing)play();};
+  // 单击=暂停/继续（不切句）
+  s.addEventListener('click',function(e){e.stopPropagation();togglePlay();});
+  // 双击=从这句开始播放
+  s.addEventListener('dblclick',function(e){e.stopPropagation();jumpAndPlay(i);});
   viewport.appendChild(s);
  });
 }
@@ -130,37 +135,90 @@ function centerActive(){
  setTimeout(function(){
   var active=viewport.querySelector('.sentence.active');
   if(!active)return;
-  var isLandscape=window.innerWidth>window.innerHeight;
   var boxRect=scrollBox.getBoundingClientRect();
   var activeRect=active.getBoundingClientRect();
   var delta=(activeRect.top+activeRect.height/2)-(boxRect.top+boxRect.height/2);
+  var isLandscape=window.innerWidth>window.innerHeight;
   scrollBox.scrollBy({top:delta,behavior:isLandscape?'auto':'smooth'});
  },80);
 }
 
-function speak(text,cb){
- if(speechSynthesis.speaking){speechSynthesis.cancel();}
- utter=new SpeechSynthesisUtterance(text);
- utter.lang='zh-CN';utter.rate=rate;
- utter.onend=function(){cb&&cb();};
- utter.onerror=function(){cb&&cb();};
- speechSynthesis.speak(utter);
- fallbackTimer=setTimeout(function(){cb&&cb();},Math.max(800,text.replace(/[，。！]/g,'').length/2/rate*1000));
+function killSpeech(){
+ speechSynthesis.cancel();
+ if(fallbackTimer){clearTimeout(fallbackTimer);fallbackTimer=null;}
+ advanceLock=false;
 }
 
-function advance(){cur++;if(cur>=data.length){cur=0;playing=false;playBtn.textContent='▶ 播放';render();return;}render();if(playing)play();}
-function play(){
- if(timer){clearTimeout(timer);timer=null;}
- if(fallbackTimer){clearTimeout(fallbackTimer);fallbackTimer=null;}
- var txt=data[cur].text.replace(/[，。！]/g,'');
- speak(txt,advance);
+function startPlay(){
+ killSpeech();
+ advanceLock=false;
+ setTimeout(function(){
+  if(!playing)return; // 可能在等待期间被暂停了
+  var txt=data[cur].text.replace(/[，。！]/g,'');
+  var utter=new SpeechSynthesisUtterance(txt);
+  utter.lang='zh-CN';utter.rate=rate;
+  utter.onend=function(){if(advanceLock)return;advanceLock=true;doAdvance();};
+  utter.onerror=function(){if(advanceLock)return;advanceLock=true;doAdvance();};
+  speechSynthesis.speak(utter);
+  // 兜底计时器
+  var ms=Math.max(800,txt.length/2/rate*1000);
+  fallbackTimer=setTimeout(function(){if(advanceLock)return;advanceLock=true;doAdvance();},ms);
+ },200);
 }
-function togglePlay(){if(playing){playing=false;playBtn.textContent='▶ 播放';speechSynthesis.cancel();if(timer)clearTimeout(timer);if(fallbackTimer)clearTimeout(fallbackTimer);}else{playing=true;playBtn.textContent='⏸ 暂停';play();}}
-function prev(){if(cur>0){cur--;render();if(playing){speechSynthesis.cancel();play();}}}
-function next(){if(cur<data.length-1){cur++;render();if(playing){speechSynthesis.cancel();play();}}}
-function changeRate(){rateIdx=(rateIdx+1)%rates.length;rate=rates[rateIdx];document.getElementById('rateLabel').textContent=rate+'x';if(playing){speechSynthesis.cancel();play();}}
+
+function doAdvance(){
+ if(!playing)return;
+ cur++;
+ if(cur>=data.length){cur=0;playing=false;playBtn.textContent='▶ 播放';render();killSpeech();return;}
+ render();
+ startPlay();
+}
+
+function jumpAndPlay(i){
+ cur=i;playing=true;playBtn.textContent='⏸ 暂停';
+ render();
+ startPlay();
+}
+
+function togglePlay(){
+ if(playing){
+  playing=false;playBtn.textContent='▶ 播放';killSpeech();
+ }else{
+  playing=true;playBtn.textContent='⏸ 暂停';startPlay();
+ }
+}
+
+// 点击空白区域=暂停/继续
+document.addEventListener('click',function(e){
+ if(e.target.closest('header')||e.target.closest('footer')||e.target.closest('.sentence')||e.target.closest('#sentenceList')||e.target.closest('#restoreBtn')||e.target.closest('#exitFs'))return;
+ togglePlay();
+});
+
+function prev(){if(cur>0){cur--;render();}}
+function next(){if(cur<data.length-1){cur++;render();}}
+function changeRate(){rateIdx=(rateIdx+1)%rates.length;rate=rates[rateIdx];document.getElementById('rateLabel').textContent=rate+'x';if(playing)startPlay();}
 function toggleClean(){cleanMode=!cleanMode;document.body.classList.toggle('clean',cleanMode);document.getElementById('restoreBtn').style.display=cleanMode?'block':'none';}
-function openList(){var sl=document.getElementById('sentenceList');sl.style.display='block';sl.innerHTML='<h3>选择句子</h3>';data.forEach(function(d,i){var div=document.createElement('div');div.textContent=(i+1)+'. '+d.text;if(i===cur)div.className='cur';div.onclick=function(){cur=i;sl.style.display='none';render();if(playing){speechSynthesis.cancel();play();}};sl.appendChild(div);});}
+
+function openList(){
+ selectedIdx=cur;
+ var sl=document.getElementById('sentenceList');
+ sl.style.display='block';
+ sl.innerHTML='<h3>选择句子（点击选中，再点确认）</h3>';
+ data.forEach(function(d,i){
+  var div=document.createElement('div');
+  div.className='item'+(i===cur?' cur':'');
+  div.textContent=(i+1)+'. '+d.text;
+  div.onclick=function(){selectedIdx=i;sl.querySelectorAll('.item').forEach(function(el){el.classList.remove('cur');});div.classList.add('cur');};
+  sl.appendChild(div);
+ });
+ var bar2=document.createElement('div');bar2.className='confirm-bar';
+ var ok=document.createElement('button');ok.textContent='✓ 从这句开始播放';
+ ok.onclick=function(){sl.style.display='none';jumpAndPlay(selectedIdx);};
+ var cancel=document.createElement('button');cancel.className='cancel';cancel.textContent='取消';
+ cancel.onclick=function(){sl.style.display='none';};
+ bar2.appendChild(ok);bar2.appendChild(cancel);sl.appendChild(bar2);
+}
+
 function toggleFs(){if(!document.fullscreenElement){document.documentElement.requestFullscreen();document.getElementById('exitFs').style.display='block';}else{document.exitFullscreen();}}
 function exitFullscreen(){if(document.fullscreenElement)document.exitFullscreen();document.getElementById('exitFs').style.display='none';}
 document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement)document.getElementById('exitFs').style.display='none';});
