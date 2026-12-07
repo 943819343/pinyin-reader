@@ -14,15 +14,17 @@ header h1 small{display:block;font-size:.62em;color:#9a7d8c;font-weight:600;marg
 .bar{margin-top:7px;height:5px;border-radius:9px;background:#fff;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff8fab,#ffc6a5);transition:width .3s}
 .meta{display:flex;justify-content:space-between;font-size:.68em;color:#8a6f7e;margin-top:5px;padding:0 2px}
-main{flex:1;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:4vmin;position:relative}
-#viewport{width:100%;max-width:900px;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;transition:transform .4s cubic-bezier(.4,0,.2,1)}
-.sentence{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;margin:.3em 0;transition:all .5s cubic-bezier(.4,0,.2,1);opacity:0;transform:scale(.75);max-width:100%}
-.sentence.active{opacity:1;transform:scale(1.05);z-index:2}
-.sentence.active .unit .py,.sentence.active .unit .hz{color:#fff;background:#e67e22;border-radius:6px;padding:.05em .12em}
-.sentence.done{opacity:.5;transform:scale(.82)}
-.sentence.next{opacity:.6;transform:scale(.78)}
+main{flex:1;overflow:hidden;position:relative}
+#scrollBox{width:100%;height:100%;overflow-y:auto;display:flex;flex-direction:column;align-items:center;padding:4vmin;scroll-behavior:smooth}
+#viewport{width:100%;max-width:900px;display:flex;flex-direction:column;align-items:center;transition:transform .4s cubic-bezier(.4,0,.2,1)}
+.sentence{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;margin:.25em 0;transition:all .5s cubic-bezier(.4,0,.2,1);opacity:0;transform:scale(.72);max-width:100%}
+.sentence.active{opacity:1;transform:scale(1.08);z-index:2}
+.sentence.active .py{color:#e4547a;font-weight:900;font-size:1.2em}
+.sentence.active .hz{color:#3a2f45;font-weight:900;font-size:1.05em}
+.sentence.done{opacity:.4;transform:scale(.78)}
+.sentence.next{opacity:.55;transform:scale(.75)}
 .unit{display:inline-flex;flex-direction:column;align-items:center;margin:0 .35em;transition:all .4s cubic-bezier(.4,0,.2,1)}
-.py{font-size:1.15em;color:#e4547a;line-height:1.3;white-space:nowrap;transition:all .4s}
+.py{font-size:1.15em;color:#e4547a;line-height:1.3;white-space:nowrap;transition:all .4s;font-weight:600}
 .hz{font-size:1em;font-weight:700;line-height:1.3;white-space:nowrap;transition:all .4s}
 .punct{margin:0 .08em;color:#999;font-weight:700;font-size:1em}
 #exitFs{position:fixed;top:12px;right:12px;z-index:9999;background:rgba(0,0,0,.6);color:#fff;border:none;padding:10px 16px;border-radius:10px;font-size:14px;display:none;cursor:pointer;min-height:44px}
@@ -54,7 +56,7 @@ body.clean header,body.clean footer{display:none}
 <div class="meta"><span id="cnt">第 1 / 17 句</span><span id="st">点 ▶ 播放</span></div>
 </header>
 <main>
-<div id="viewport"></div>
+<div id="scrollBox"><div id="viewport"></div></div>
 </main>
 <button id="exitFs" onclick="exitFullscreen()">✕ 退出全屏</button>
 <footer>
@@ -96,8 +98,9 @@ var data=[
 
 var TOTAL=data.length;
 var cur=0,rate=1.3,playing=false,paused=false,cleanMode=false,scale=1;
-var fallbackTimer=null,speechStarted=false,sentenceDone=false;
+var fallbackTimer=null,sentenceDone=false;
 var viewport=document.getElementById('viewport');
+var scrollBox=document.getElementById('scrollBox');
 var bar=document.getElementById('bar');
 var cnt=document.getElementById('cnt');
 var st=document.getElementById('st');
@@ -121,6 +124,18 @@ function buildSentence(item,cls){
  return div;
 }
 
+function centerActive(){
+ // 等DOM渲染完再算位置
+ setTimeout(function(){
+  var active=viewport.querySelector('.sentence.active');
+  if(!active) return;
+  var boxH=scrollBox.clientHeight;
+  var activeTop=active.offsetTop;
+  var activeH=active.offsetHeight;
+  scrollBox.scrollTop=activeTop - boxH/2 + activeH/2;
+ },50);
+}
+
 function render(){
  viewport.innerHTML='';
  for(var i=0;i<cur;i++){viewport.appendChild(buildSentence(data[i],'done'));}
@@ -129,10 +144,11 @@ function render(){
  cnt.textContent='第 '+(cur+1)+' / '+TOTAL+' 句';
  bar.style.width=((cur+1)/TOTAL*100)+'%';
  st.textContent=playing?(paused?'已暂停':'播放中…'):'点 ▶ 播放';
+ centerActive();
 }
 
 function advance(){
- if(sentenceDone) return; // 防止语音onend和计时器重复触发
+ if(sentenceDone) return;
  sentenceDone=true;
  clearTimeout(fallbackTimer);
  if(cur<TOTAL-1){cur++;render();if(playing&&!paused){speakAndSchedule();}}
@@ -140,25 +156,17 @@ function advance(){
 }
 
 function speakAndSchedule(){
- sentenceDone=false;speechStarted=false;
+ sentenceDone=false;
  try{speechSynthesis.cancel();}catch(e){}
- 
- // 兜底计时器：按字数÷2字/秒÷倍速 计算，保证即使语音被拦截也能切句
  var chars=data[cur].hz.replace(/[，。！？、；：]/g,'').length;
  var fallbackMs=Math.max(1500, Math.round(chars*1000/(2*rate)));
  fallbackTimer=setTimeout(function(){advance();}, fallbackMs);
- 
- // 尝试语音播放
  try{
   var utter=new SpeechSynthesisUtterance(data[cur].hz);
-  utter.lang='zh-CN';
-  utter.rate=rate;  // 语音速度跟随倍速
-  utter.pitch=1;
-  utter.onstart=function(){speechStarted=true;};
+  utter.lang='zh-CN';utter.rate=rate;utter.pitch=1;
   utter.onend=function(){advance();};
-  utter.onerror=function(){/* 出错不处理，兜底计时器会接管 */};
   speechSynthesis.speak(utter);
- }catch(e){/* 语音不可用，兜底计时器已启动 */}
+ }catch(e){}
 }
 
 function togglePlay(){
@@ -196,12 +204,12 @@ function openList(){
 function closeList(){document.getElementById('overlay').classList.remove('on');}
 
 var d0=null,s0=1;
-viewport.addEventListener('touchstart',function(e){if(e.touches.length===2){d0=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);s0=scale;}},{passive:true});
-viewport.addEventListener('touchmove',function(e){if(e.touches.length===2&&d0){var d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);scale=Math.max(.55,Math.min(2.6,s0*d/d0));viewport.style.fontSize='calc(clamp(17px,4.6vmin,34px) * '+scale+')';scaleHint.textContent='缩放 '+Math.round(scale*100)+'%';scaleHint.classList.add('show');}},{passive:true});
-viewport.addEventListener('touchend',function(e){if(e.touches.length<2){d0=null;setTimeout(function(){scaleHint.classList.remove('show');},700);}},{passive:true});
+scrollBox.addEventListener('touchstart',function(e){if(e.touches.length===2){d0=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);s0=scale;}},{passive:true});
+scrollBox.addEventListener('touchmove',function(e){if(e.touches.length===2&&d0){var d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);scale=Math.max(.55,Math.min(2.6,s0*d/d0));viewport.style.fontSize='calc(clamp(17px,4.6vmin,34px) * '+scale+')';scaleHint.textContent='缩放 '+Math.round(scale*100)+'%';scaleHint.classList.add('show');}},{passive:true});
+scrollBox.addEventListener('touchend',function(e){if(e.touches.length<2){d0=null;setTimeout(function(){scaleHint.classList.remove('show');},700);}},{passive:true});
 var sx=0;
-viewport.addEventListener('touchstart',function(e){if(e.touches.length===1)sx=e.touches[0].clientX;},{passive:true});
-viewport.addEventListener('touchend',function(e){if(e.changedTouches.length===1){var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>60)go(cur+(dx<0?1:-1));}},{passive:true});
+scrollBox.addEventListener('touchstart',function(e){if(e.touches.length===1)sx=e.touches[0].clientX;},{passive:true});
+scrollBox.addEventListener('touchend',function(e){if(e.changedTouches.length===1){var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>60)go(cur+(dx<0?1:-1));}},{passive:true});
 
 var rates=[.4,.6,.8,1,1.3,1.6,2];var spEl=document.getElementById('sp');
 rates.forEach(function(v){var b=document.createElement('b');b.textContent=v+'x';if(v===1.3)b.className='on';b.onclick=function(){rate=v;var bs=spEl.querySelectorAll('b');for(var i=0;i<bs.length;i++)bs[i].classList.remove('on');b.className='on';};spEl.appendChild(b);});
