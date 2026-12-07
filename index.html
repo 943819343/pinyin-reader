@@ -34,7 +34,7 @@ body.clean #scrollBox{padding-bottom:60px}
 #exitFs{position:fixed;top:12px;right:12px;z-index:9999;background:rgba(0,0,0,.6);color:#fff;border:none;padding:8px 14px;border-radius:8px;font-size:13px;display:none;cursor:pointer;min-height:44px}
 #sentenceList{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(255,255,255,.97);z-index:999;overflow-y:auto;padding:20px 16px;display:none}
 #sentenceList h3{color:#e4547a;margin-bottom:14px;font-size:16px}
-#sentenceList .item{padding:12px 14px;border-radius:10px;margin-bottom:8px;cursor:pointer;font-size:15px;border:1px solid rgba(0,0,0,.06)}
+#sentenceList .item{padding:12px 14px;border-radius:10px;margin-bottom:8px;cursor:pointer;font-size:15px;border:1px solid rgba(0,0,0,.06);line-height:1.5}
 #sentenceList .item.cur{background:rgba(228,84,122,.15);font-weight:700}
 #sentenceList .confirm-bar{position:sticky;bottom:0;background:rgba(255,255,255,.95);padding:12px 0 0;display:flex;gap:10px;justify-content:center;backdrop-filter:blur(10px)}
 #sentenceList .confirm-bar button{background:#e4547a;color:#fff;border:none;padding:10px 24px;border-radius:10px;font-size:15px;font-weight:600;min-height:44px;cursor:pointer}
@@ -74,23 +74,42 @@ body.clean #scrollBox{padding-bottom:60px}
 
 <script>
 var data=[
-{text:"东方游乐花园真好玩！",py:["dōng","fāng","yóu","lè","huā","yuán","zhēn","hǎo","wán"]},
-{text:"一进大门，",py:["yī","jìn","dà","mén"]},
-{text:"我就看见一座高高的摩天轮。",py:["wǒ","jiù","kàn","jiàn","yī","zuò","gāo","gāo","de","mó","tiān","lún"]},
-{text:"它慢慢地转呀转，",py:["tā","màn","màn","de","zhuàn","ya","zhuàn"]},
-{text:"像一个大大的圆圈挂在天上。",py:["xiàng","yī","gè","dà","dà","de","yuán","quān","guà","zài","tiān","shàng"]},
-{text:"过山车轰隆隆地开过去，",py:["guò","shān","chē","hōng","lóng","lóng","de","kāi","guò","qù"]},
-{text:"大家都开心地尖叫。",py:["dà","jiā","dōu","kāi","xīn","de","jiān","jiào"]},
-{text:"旋转木马最漂亮，",py:["xuán","zhuǎn","mù","mǎ","zuì","piào","liang"]},
-{text:"小马一上一下，",py:["xiǎo","mǎ","yī","shàng","yī","xià"]},
-{text:"好像在奔跑。",py:["hǎo","xiàng","zài","bēn","pǎo"]},
-{text:"湖面上有很多小船，",py:["hú","miàn","shàng","yǒu","hěn","duō","xiǎo","chuán"]},
-{text:"我划着小船，",py:["wǒ","huá","zhe","xiǎo","chuán"]},
-{text:"看见水里有小鱼在吐泡泡。",py:["kàn","jiàn","shuǐ","lǐ","yǒu","xiǎo","yú","zài","tǔ","pào","pao"]},
-{text:"还有跳跳床和碰碰车，",py:["hái","yǒu","tiào","tiao","chuáng","hé","pèng","peng","chē"]},
-{text:"我玩得满头大汗。",py:["wǒ","wán","de","mǎn","tóu","dà","hàn"]},
-{text:"太阳下山了，",py:["tài","yáng","xià","shān","le"]},
-{text:"我依依不舍地回家了。",py:["wǒ","yī","yī","bù","shě","de","huí","jiā","le"]}
+{text:"大家好！",py:["dà","jiā","hǎo"]},
+{text:"我是一年级3班的张糈瑾，",py:["wǒ","shì","yī","nián","jí","sān","bān","de","zhāng","xǔ","jǐn"]},
+{text:"今天我是小小美术讲解员。",py:["jīn","tiān","wǒ","shì","xiǎo","xiǎo","měi","shù","jiǎng","jiě","yuán"]},
+{text:"今天，我要带大家欣赏保罗·克利的作品——《东方游乐花园》。",py:["jīn","tiān","wǒ","yào","dài","dà","jiā","xīn","shǎng","bǎo","luó","kè","lì","de","zuò","pǐn","dōng","fāng","yóu","lè","huā","yuán"]},
+{text:"请大家仔细看一看！",py:["qǐng","dà","jiā","zǐ","xì","kàn","yī","kàn"]},
+{text:"画里有一座座小小的房子，",py:["huà","lǐ","yǒu","yī","zuò","zuò","xiǎo","xiǎo","de","fáng","zi"]},
+{text:"有的高，有的矮，",py:["yǒu","de","gāo","yǒu","de","ǎi"]},
+{text:"方方的窗户好像藏在花园里面。",py:["fāng","fāng","de","chuāng","hu","hǎo","xiàng","cáng","zài","huā","yuán","lǐ","miàn"]},
+{text:"弯弯的小路从房子旁边走过，",py:["wān","wān","de","xiǎo","lù","cóng","fáng","zi","páng","biān","zǒu","guò"]},
+{text:"一直通向远处。",py:["yī","zhí","tōng","xiàng","yuǎn","chù"]},
+{text:"房子周围有黄黄的、粉粉的、绿绿的颜色，",py:["fáng","zi","zhōu","wéi","yǒu","huáng","huáng","de","fěn","fěn","de","lǜ","lǜ","de","yán","sè"]},
+{text:"像开满了小花。",py:["xiàng","kāi","mǎn","le","xiǎo","huā"]},
+{text:"细细的线条和点点的颜色，",py:["xì","xì","de","xiàn","tiáo","hé","diǎn","diǎn","de","yán","sè"]},
+{text:"就像花园里的小草、树叶，",py:["jiù","xiàng","huā","yuán","lǐ","de","xiǎo","cǎo","shù","yè"]},
+{text:"还有轻轻飘动的风。",py:["hái","yǒu","qīng","qīng","piāo","dòng","de","fēng"]},
+{text:"它们在一起，好像正在快乐地玩耍。",py:["tā","men","zài","yī","qǐ","hǎo","xiàng","zhèng","zài","kuài","lè","de","wán","shuǎ"]},
+{text:"保罗·克利画画的时候，",py:["bǎo","luó","kè","lì","huà","huà","de","shí","hou"]},
+{text:"不像拍照一样把东西画得一模一样。",py:["bù","xiàng","pāi","zhào","yī","yàng","bǎ","dōng","xi","huà","de","yī","mú","yī","yàng"]},
+{text:"他用简单的形状、漂亮的颜色，",py:["tā","yòng","jiǎn","dān","de","xíng","zhuàng","piào","liang","de","yán","sè"]},
+{text:"还有涂涂抹抹的方法，",py:["hái","yǒu","tú","tú","mǒ","mǒ","de","fāng","fǎ"]},
+{text:"画出了心里奇妙的花园。",py:["huà","chū","le","xīn","lǐ","qí","miào","de","huā","yuán"]},
+{text:"这里一块黄，那里一块粉，",py:["zhè","lǐ","yī","kuài","huáng","nà","lǐ","yī","kuài","fěn"]},
+{text:"有的地方轻轻点一点，",py:["yǒu","de","dì","fāng","qīng","qīng","diǎn","yī","diǎn"]},
+{text:"有的地方厚厚地涂一涂，",py:["yǒu","de","dì","fāng","hòu","hòu","de","tú","yī","tú"]},
+{text:"画面看起来又丰富又有趣。",py:["huà","miàn","kàn","qǐ","lái","yòu","fēng","fù","yòu","yǒu","qù"]},
+{text:"今天我们学习《涂涂抹抹的快乐》。",py:["jīn","tiān","wǒ","men","xué","xí","tú","tú","mǒ","mǒ","de","kuài","lè"]},
+{text:"原来画画不一定非要画得很整齐，",py:["yuán","lái","huà","huà","bù","yī","dìng","fēi","yào","huà","de","hěn","zhěng","qí"]},
+{text:"我们可以大胆地选颜色，",py:["wǒ","men","kě","yǐ","dà","dǎn","de","xuǎn","yán","sè"]},
+{text:"在纸上涂一涂、抹一抹，",py:["zài","zhǐ","shàng","tú","yī","tú","mǒ","yī","mǒ"]},
+{text:"让颜色一起玩耍。",py:["ràng","yán","sè","yī","qǐ","wán","shuǎ"]},
+{text:"看着颜色在纸上慢慢变化，",py:["kàn","zhe","yán","sè","zài","zhǐ","shàng","màn","màn","biàn","huà"]},
+{text:"就是一件特别快乐的事情。",py:["jiù","shì","yī","jiàn","tè","bié","kuài","lè","de","shì","qíng"]},
+{text:"我们也可以拿起画笔，",py:["wǒ","men","yě","kě","yǐ","ná","qǐ","huà","bǐ"]},
+{text:"大胆地涂，开心地抹，",py:["dà","dǎn","de","tú","kāi","xīn","de","mǒ"]},
+{text:"画出自己心里那座美丽又奇妙的花园。",py:["huà","chū","zì","jǐ","xīn","lǐ","nà","zuò","měi","lì","yòu","qí","miào","de","huā","yuán"]},
+{text:"我的讲解完毕，谢谢大家！",py:["wǒ","de","jiǎng","jiě","wán","bì","xiè","xiè","dà","jiā"]}
 ];
 
 var cur=0,playing=false,rate=1,cleanMode=false,selectedIdx=null;
@@ -101,17 +120,20 @@ var viewport=document.getElementById('viewport');
 var playBtn=document.getElementById('playBtn');
 var bar=document.getElementById('bar');
 var baseFs=parseFloat(getComputedStyle(viewport).fontSize)||18;
-var scale=1,fallbackTimer=null,advanceLock=false;
+var scale=1,fallbackTimer=null,advanceLock=false,speakTimer=null;
 
 function build(){
  viewport.innerHTML='';
  data.forEach(function(d,i){
   var s=document.createElement('div');
   s.className='sentence';s.dataset.idx=i;
-  d.text.split('').forEach(function(ch,j){
-   if(/[，。！、？]/.test(ch)){var p=document.createElement('span');p.className='hz';p.textContent=ch;s.appendChild(p);return;}
+  var pyIdx=0;
+  d.text.split('').forEach(function(ch){
+   if(/[，。！、？：；""（）《》—·\s]/.test(ch)){
+    var p=document.createElement('span');p.className='hz';p.textContent=ch;s.appendChild(p);return;
+   }
    var u=document.createElement('div');u.className='unit';
-   var py=document.createElement('span');py.className='py';py.textContent=d.py[j]||'';
+   var py=document.createElement('span');py.className='py';py.textContent=d.py[pyIdx]||'';pyIdx++;
    var hz=document.createElement('span');hz.className='hz';hz.textContent=ch;
    u.appendChild(py);u.appendChild(hz);s.appendChild(u);
   });
@@ -127,7 +149,6 @@ function render(){
  bar.style.width=((cur+1)/data.length*100)+'%';
 }
 
-// 居中：用 rAF 确保 DOM 布局完成后再算
 function centerActive(){
  requestAnimationFrame(function(){
   var active=viewport.querySelector('.sentence.active');
@@ -143,22 +164,28 @@ function doSpeak(){
  if(!playing) return;
  try{speechSynthesis.cancel();}catch(e){}
  if(fallbackTimer){clearTimeout(fallbackTimer);fallbackTimer=null;}
+ if(speakTimer){clearTimeout(speakTimer);speakTimer=null;}
  advanceLock=false;
- 
- var txt=data[cur].text.replace(/[，。！]/g,'');
+
+ var txt=data[cur].text.replace(/[，。！、？：；""（）《》—·\s]/g,'');
  var utter=new SpeechSynthesisUtterance(txt);
  utter.lang='zh-CN';utter.rate=rate;
  utter.onend=function(){if(advanceLock)return;advanceLock=true;doAdvance();};
  utter.onerror=function(){if(advanceLock)return;advanceLock=true;doAdvance();};
- speechSynthesis.speak(utter);
- var ms=Math.max(800,txt.length/2/rate*1000);
- fallbackTimer=setTimeout(function(){if(advanceLock)return;advanceLock=true;doAdvance();},ms);
+
+ // 50ms延迟：兼容华为等引擎cancel后需要短暂释放
+ speakTimer=setTimeout(function(){
+  if(!playing) return;
+  speechSynthesis.speak(utter);
+  var ms=Math.max(800,txt.length/2/rate*1000);
+  fallbackTimer=setTimeout(function(){if(advanceLock)return;advanceLock=true;doAdvance();},ms);
+ },50);
 }
 
 function doAdvance(){
  if(!playing)return;
  cur++;
- if(cur>=data.length){cur=0;playing=false;playBtn.textContent='▶ 播放';render();centerActive();try{speechSynthesis.cancel();}catch(e){}if(fallbackTimer){clearTimeout(fallbackTimer);fallbackTimer=null;}return;}
+ if(cur>=data.length){cur=0;playing=false;playBtn.textContent='▶ 播放';render();centerActive();try{speechSynthesis.cancel();}catch(e){}if(fallbackTimer){clearTimeout(fallbackTimer);fallbackTimer=null;}if(speakTimer){clearTimeout(speakTimer);speakTimer=null;}return;}
  render();
  centerActive();
  doSpeak();
@@ -177,6 +204,8 @@ function togglePlay(){
   playing=false;playBtn.textContent='▶ 播放';
   try{speechSynthesis.cancel();}catch(e){}
   if(fallbackTimer){clearTimeout(fallbackTimer);fallbackTimer=null;}
+  if(speakTimer){clearTimeout(speakTimer);speakTimer=null;}
+  advanceLock=false;
  }else{
   playing=true;playBtn.textContent='⏸ 暂停';
   advanceLock=false;
@@ -226,7 +255,6 @@ scrollBox.addEventListener('touchmove',function(e){
 },{passive:false});
 scrollBox.addEventListener('touchend',function(){this._lastDist=null;});
 
-// 初始化：先 build，再用双重 rAF 确保布局完成再居中
 build();
 render();
 requestAnimationFrame(function(){
