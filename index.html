@@ -70,7 +70,7 @@ body.clean #scrollBox{padding-bottom:60px}
 <button id="exitFs" onclick="exitFullscreen()">✕ 退出全屏</button>
 <button id="restoreBtn" onclick="toggleClean()">🧹 恢复</button>
 
-<div id="sentenceList"><h3>选择句子</h3></div>
+<div id="sentenceList"></div>
 
 <script>
 var data=[
@@ -115,88 +115,83 @@ function build(){
    var hz=document.createElement('span');hz.className='hz';hz.textContent=ch;
    u.appendChild(py);u.appendChild(hz);s.appendChild(u);
   });
-  // 单击=暂停/继续（不切句）
   s.addEventListener('click',function(e){e.stopPropagation();togglePlay();});
-  // 双击=从这句开始播放
   s.addEventListener('dblclick',function(e){e.stopPropagation();jumpAndPlay(i);});
   viewport.appendChild(s);
  });
 }
-build();render();
 
 function render(){
  var all=viewport.querySelectorAll('.sentence');
  all.forEach(function(s,i){s.classList.remove('active','done','next');if(i<cur)s.classList.add('done');if(i===cur)s.classList.add('active');if(i===cur+1)s.classList.add('next');});
  bar.style.width=((cur+1)/data.length*100)+'%';
- centerActive();
 }
 
+// 居中：用 rAF 确保 DOM 布局完成后再算
 function centerActive(){
- setTimeout(function(){
+ requestAnimationFrame(function(){
   var active=viewport.querySelector('.sentence.active');
   if(!active)return;
   var boxRect=scrollBox.getBoundingClientRect();
   var activeRect=active.getBoundingClientRect();
   var delta=(activeRect.top+activeRect.height/2)-(boxRect.top+boxRect.height/2);
-  var isLandscape=window.innerWidth>window.innerHeight;
-  scrollBox.scrollBy({top:delta,behavior:isLandscape?'auto':'smooth'});
- },80);
+  scrollBox.scrollBy({top:delta,behavior:'smooth'});
+ });
 }
 
-function killSpeech(){
- speechSynthesis.cancel();
+function doSpeak(){
+ if(!playing) return;
+ try{speechSynthesis.cancel();}catch(e){}
  if(fallbackTimer){clearTimeout(fallbackTimer);fallbackTimer=null;}
  advanceLock=false;
-}
-
-function startPlay(){
- killSpeech();
- advanceLock=false;
- setTimeout(function(){
-  if(!playing)return; // 可能在等待期间被暂停了
-  var txt=data[cur].text.replace(/[，。！]/g,'');
-  var utter=new SpeechSynthesisUtterance(txt);
-  utter.lang='zh-CN';utter.rate=rate;
-  utter.onend=function(){if(advanceLock)return;advanceLock=true;doAdvance();};
-  utter.onerror=function(){if(advanceLock)return;advanceLock=true;doAdvance();};
-  speechSynthesis.speak(utter);
-  // 兜底计时器
-  var ms=Math.max(800,txt.length/2/rate*1000);
-  fallbackTimer=setTimeout(function(){if(advanceLock)return;advanceLock=true;doAdvance();},ms);
- },200);
+ 
+ var txt=data[cur].text.replace(/[，。！]/g,'');
+ var utter=new SpeechSynthesisUtterance(txt);
+ utter.lang='zh-CN';utter.rate=rate;
+ utter.onend=function(){if(advanceLock)return;advanceLock=true;doAdvance();};
+ utter.onerror=function(){if(advanceLock)return;advanceLock=true;doAdvance();};
+ speechSynthesis.speak(utter);
+ var ms=Math.max(800,txt.length/2/rate*1000);
+ fallbackTimer=setTimeout(function(){if(advanceLock)return;advanceLock=true;doAdvance();},ms);
 }
 
 function doAdvance(){
  if(!playing)return;
  cur++;
- if(cur>=data.length){cur=0;playing=false;playBtn.textContent='▶ 播放';render();killSpeech();return;}
+ if(cur>=data.length){cur=0;playing=false;playBtn.textContent='▶ 播放';render();centerActive();try{speechSynthesis.cancel();}catch(e){}if(fallbackTimer){clearTimeout(fallbackTimer);fallbackTimer=null;}return;}
  render();
- startPlay();
+ centerActive();
+ doSpeak();
 }
 
 function jumpAndPlay(i){
  cur=i;playing=true;playBtn.textContent='⏸ 暂停';
+ advanceLock=false;
  render();
- startPlay();
+ centerActive();
+ doSpeak();
 }
 
 function togglePlay(){
  if(playing){
-  playing=false;playBtn.textContent='▶ 播放';killSpeech();
+  playing=false;playBtn.textContent='▶ 播放';
+  try{speechSynthesis.cancel();}catch(e){}
+  if(fallbackTimer){clearTimeout(fallbackTimer);fallbackTimer=null;}
  }else{
-  playing=true;playBtn.textContent='⏸ 暂停';startPlay();
+  playing=true;playBtn.textContent='⏸ 暂停';
+  advanceLock=false;
+  doSpeak();
  }
 }
 
-// 点击空白区域=暂停/继续
 document.addEventListener('click',function(e){
  if(e.target.closest('header')||e.target.closest('footer')||e.target.closest('.sentence')||e.target.closest('#sentenceList')||e.target.closest('#restoreBtn')||e.target.closest('#exitFs'))return;
  togglePlay();
 });
 
-function prev(){if(cur>0){cur--;render();}}
-function next(){if(cur<data.length-1){cur++;render();}}
-function changeRate(){rateIdx=(rateIdx+1)%rates.length;rate=rates[rateIdx];document.getElementById('rateLabel').textContent=rate+'x';if(playing)startPlay();}
+function prev(){if(cur>0){cur--;render();centerActive();}}
+function next(){if(cur<data.length-1){cur++;render();centerActive();}}
+function changeRate(){rateIdx=(rateIdx+1)%rates.length;rate=rates[rateIdx];document.getElementById('rateLabel').textContent=rate+'x';if(playing)doSpeak();}
 function toggleClean(){cleanMode=!cleanMode;document.body.classList.toggle('clean',cleanMode);document.getElementById('restoreBtn').style.display=cleanMode?'block':'none';}
 
 function openList(){
@@ -219,7 +214,6 @@ function openList(){
  bar2.appendChild(ok);bar2.appendChild(cancel);sl.appendChild(bar2);
 }
 
-function toggleFs(){if(!document.fullscreenElement){document.documentElement.requestFullscreen();document.getElementById('exitFs').style.display='block';}else{document.exitFullscreen();}}
 function exitFullscreen(){if(document.fullscreenElement)document.exitFullscreen();document.getElementById('exitFs').style.display='none';}
 document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement)document.getElementById('exitFs').style.display='none';});
 
@@ -231,6 +225,15 @@ scrollBox.addEventListener('touchmove',function(e){
  if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>60&&!playing){if(dx>0&&cur>0)prev();else if(dx<0&&cur<data.length-1)next();startX=e.touches[0].clientX;}
 },{passive:false});
 scrollBox.addEventListener('touchend',function(){this._lastDist=null;});
+
+// 初始化：先 build，再用双重 rAF 确保布局完成再居中
+build();
+render();
+requestAnimationFrame(function(){
+ requestAnimationFrame(function(){
+  centerActive();
+ });
+});
 </script>
 </body>
 </html>
