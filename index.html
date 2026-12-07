@@ -1,125 +1,197 @@
 <!DOCTYPE html>
-<html lang="zh-Hans">
+<html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<title>东方游乐花园 · 拼音跟读器 | 一年级3班 张糈瑾</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>东方游乐花园 · 拼音跟读 | 一年级3班 张糈瑾</title>
 <style>
-:root{--bg1:#fff6f0;--bg2:#ffe3ec;--bg3:#e3f0ff;--ink:#3a2f45;--py:#e4547a;--line:rgba(228,84,122,.28);--card:rgba(255,255,255,.9);--shadow:0 6px 22px rgba(180,120,150,.22)}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;overflow:hidden}
-body{font-family:"PingFang SC","HarmonyOS Sans SC","Noto Sans CJK SC","WenQuanYi Micro Hei","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:linear-gradient(165deg,var(--bg1),var(--bg2) 48%,var(--bg3));display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-header{flex:none;padding:10px 14px 6px;background:rgba(255,255,255,.55);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.h-top{display:flex;align-items:center;gap:8px}
-.title{font-size:clamp(16px,4.6vw,22px);font-weight:800;letter-spacing:.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
-.title small{font-weight:600;color:#9a7d8c;font-size:.68em;margin-left:6px}
-.icon-btn{flex:none;width:38px;height:38px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:19px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:var(--shadow)}
-.icon-btn:active{transform:scale(.92)}
-.progress{margin-top:9px;height:7px;border-radius:99px;background:rgba(255,255,255,.85);overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
-.progress i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#ffb3c8,#e4547a 45%,#8f7bff);transition:width .25s ease}
-.p-meta{margin-top:5px;display:flex;justify-content:space-between;font-size:clamp(11px,3vw,13px);color:#9a7d8c}
+html,body{height:100%}
+body{
+  font-family:"PingFang SC","HarmonyOS Sans SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+  background:linear-gradient(170deg,#fff7f1,#ffe6ee 50%,#e8f1ff);
+  color:#3a2f45;display:flex;flex-direction:column;overflow:hidden;
+}
+header{flex:none;padding:12px 16px 8px;background:rgba(255,255,255,.6);border-bottom:1px solid rgba(228,84,122,.25)}
+header h1{font-size:17px;text-align:center;font-weight:800}
+header h1 small{display:block;font-size:11px;color:#9a7d8c;font-weight:600;margin-top:3px}
+.bar{margin-top:8px;height:6px;border-radius:9px;background:#fff;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(228,84,122,.25)}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffb3c8,#e4547a,#8f7bff);transition:width .25s}
+.meta{margin-top:4px;display:flex;justify-content:space-between;font-size:11px;color:#9a7d8c}
+
 main{flex:1;position:relative;overflow:hidden}
-.swipe{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y}
-.sent{min-height:100%;display:flex;align-items:center;justify-content:center;padding:clamp(14px,4vw,34px) clamp(14px,4vw,40px)}
-.sent-inner{width:100%;max-width:1100px;text-align:center;font-size:clamp(25px,7.6vw,52px);line-height:1.95;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;row-gap:.5em}
-@media(orientation:landscape){.sent-inner{font-size:clamp(30px,5.4vw,68px);line-height:2.05}}
-ruby{display:inline-flex;flex-direction:column;align-items:center;break-inside:avoid;page-break-inside:avoid;margin:0 .06em;vertical-align:bottom}
-rt{font-size:1.15em;line-height:1.25;color:var(--py);font-weight:700;font-family:"Times New Roman","Georgia",system-ui,sans-serif;letter-spacing:.2px;text-shadow:0 1px 0 #fff}
-rt:empty{display:none}
-.punc{display:inline-block;margin:0 .04em;font-weight:700;opacity:.75}
-ruby.on rb{color:#e4547a}
-ruby.on{animation:pop .6s ease}
-@keyframes pop{0%{transform:translateY(0)}40%{transform:translateY(-8px) scale(1.14)}100%{transform:translateY(0) scale(1)}}
-.swipe.anim .sent{transition:transform .28s cubic-bezier(.22,.8,.3,1)}
-#fs{position:absolute;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);font-size:21px;z-index:6;cursor:pointer}
-#fs:active{transform:scale(.9)}
-.hint{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:5;background:rgba(58,47,69,.78);color:#fff;padding:5px 14px;border-radius:99px;font-size:12px;pointer-events:none;opacity:0;transition:opacity .3s;white-space:nowrap}
-.hint.show{opacity:1}
-footer{flex:none;padding:8px 12px 10px;background:rgba(255,255,255,.62);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
-.row{display:flex;align-items:center;gap:8px;justify-content:space-between}
-.nav{display:flex;gap:8px;flex:1}
-.btn{flex:1;border:1px solid var(--line);background:#fff;border-radius:13px;cursor:pointer;padding:9px 4px;font-size:clamp(13px,3.4vw,16px);font-weight:700;color:var(--ink);box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;gap:4px;min-height:42px}
-.btn:active{transform:scale(.95)}
-.btn.main{background:linear-gradient(135deg,#ffd3e0,#ffe9c9);border-color:#ffc2d3}
-.btn.on{background:linear-gradient(135deg,#e4547a,#8f7bff);color:#fff;border-color:transparent}
-.speeds{display:flex;gap:5px;margin-top:8px;overflow-x:auto;padding:2px;scrollbar-width:none}
-.speeds::-webkit-scrollbar{display:none}
-.sp{flex:none;border:1px solid var(--line);background:#fff;border-radius:10px;cursor:pointer;padding:6px 11px;font-size:clamp(12px,3.2vw,14px);font-weight:700;color:#8a6f7e}
-.sp.on{background:#3a2f45;color:#fff;border-color:transparent}
-.mask{position:fixed;inset:0;background:rgba(40,30,45,.42);z-index:20;display:none}
-.mask.show{display:block}
-.sheet{position:absolute;left:0;right:0;bottom:0;max-height:74vh;display:flex;flex-direction:column;background:#fff;border-radius:22px 22px 0 0;box-shadow:0 -8px 30px rgba(80,40,60,.28);transform:translateY(102%);transition:transform .3s cubic-bezier(.2,.85,.3,1);padding-bottom:env(safe-area-inset-bottom)}
-.mask.show .sheet{transform:translateY(0)}
-.sheet h3{padding:14px 18px 8px;font-size:16px;display:flex;justify-content:space-between;align-items:center}
-.sheet h3 span{font-size:12px;color:#a58b98;font-weight:500}
-.list{overflow-y:auto;padding:4px 12px 16px;-webkit-overflow-scrolling:touch}
-.item{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border-radius:13px;cursor:pointer;border-bottom:1px dashed #f0e2e8}
-.item:active{background:#fff3f7}
-.item.cur{background:linear-gradient(135deg,#fff0f5,#f2f0ff)}
-.item .n{flex:none;width:24px;height:24px;border-radius:8px;background:#ffe1ec;color:#e4547a;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:2px}
-.item.cur .n{background:#e4547a;color:#fff}
-.item .t{font-size:15px;line-height:1.55;word-break:break-all}
-.toast{position:fixed;left:50%;bottom:26%;transform:translateX(-50%);z-index:40;background:rgba(58,47,69,.9);color:#fff;padding:10px 18px;border-radius:14px;font-size:14px;max-width:82vw;text-align:center;opacity:0;pointer-events:none;transition:opacity .25s}
-.toast.show{opacity:1}
+#stage{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.sent{min-height:100%;display:flex;align-items:center;justify-content:center;padding:18px 14px}
+.line{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center}
+
+/* 核心：拼音在上，汉字在下，拼音1.15倍大 */
+.z{display:inline-flex;flex-direction:column;align-items:center;justify-content:flex-end;margin:0 1px 6px}
+.py{font-size:1.15em;color:#e4547a;font-weight:700;line-height:1.1;height:1.2em;white-space:nowrap;font-family:"Times New Roman",Georgia,system-ui,sans-serif}
+.hz{font-size:1em;line-height:1.15}
+.z.act .hz{color:#e4547a}
+.z.act .py{color:#8f7bff}
+.z.act{animation:pop .55s ease}
+@keyframes pop{40%{transform:translateY(-7px) scale(1.12)}100%{transform:translateY(0) scale(1)}}
+.pu{font-size:1em;line-height:1.15;margin:0 1px 6px;opacity:.7}
+
+/* 横屏更大 */
+@media screen and (orientation:landscape){
+  .line{font-size:clamp(28px,5vw,52px)}
+}
+
+footer{flex:none;padding:8px 12px 10px;background:rgba(255,255,255,.65);border-top:1px solid rgba(228,84,122,.25)}
+.nav{display:flex;gap:7px;align-items:center}
+button{
+  min-height:44px;border:1px solid rgba(228,84,122,.35);background:#fff;border-radius:12px;
+  font-size:14px;font-weight:700;color:#3a2f45;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:3px;padding:0 10px;
+}
+button:active{transform:scale(.95)}
+button.go{background:linear-gradient(135deg,#ffd7e3,#ffe9cd);border-color:#ffc2d3;flex:1}
+.fsbtn{font-size:18px;padding:0 8px}
+
+.sp{display:flex;gap:5px;overflow-x:auto;margin-top:7px;padding:2px}
+.sp b{flex:none;padding:6px 11px;border:1px solid rgba(228,84,122,.35);border-radius:9px;background:#fff;font-size:12px;font-weight:700;color:#8a6f7e;cursor:pointer}
+.sp b.on{background:#3a2f45;color:#fff;border-color:transparent}
+
+/* 选句弹层 */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20;display:none;align-items:flex-end}
+.overlay.on{display:flex}
+.panel{width:100%;max-height:65vh;background:#fff;border-radius:18px 18px 0 0;padding:16px;overflow-y:auto}
+.panel h3{font-size:15px;margin-bottom:10px;text-align:center}
+.panel .it{padding:10px 12px;border-bottom:1px solid #eee;font-size:13px;cursor:pointer;border-radius:8px}
+.panel .it:active{background:#fff0f5}
+.panel .it.on{background:#fff0f5;color:#e4547a;font-weight:700}
+
+.tip{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:9;background:rgba(58,47,69,.92);color:#fff;padding:14px 20px;border-radius:14px;font-size:14px;max-width:80vw;text-align:center;display:none}
 </style>
 </head>
 <body>
+
 <header>
-<div class="h-top"><div class="title">东方游乐花园<small>一年级3班 张糈瑾 · 拼音跟读</small></div><button class="icon-btn" id="btnList" title="选句">☰</button></div>
-<div class="progress"><i id="bar"></i></div>
-<div class="p-meta"><span id="cnt">第 1 / 17 句</span><span id="state">准备好了，点 🔊 开始跟读</span></div>
+  <h1>东方游乐花园<small>一年级3班 张糈瑾 · 拼音跟读</small></h1>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="meta"><span id="cnt">第 1 / 17 句</span><span id="st">点 🔊 开始跟读</span></div>
 </header>
-<main>
-<div class="swipe anim" id="swipe"></div>
-<div class="hint" id="hint"></div>
-<button class="icon-btn" id="fs" title="全屏">⛶</button>
-</main>
+
+<main><div id="stage"></div></main>
+
 <footer>
-<div class="row"><div class="nav"><button class="btn" id="prev">◀ 上一句</button><button class="btn main" id="play">🔊 朗读</button><button class="btn" id="pause">⏸ 暂停</button><button class="btn" id="next">下一句 ▶</button></div></div>
-<div class="speeds" id="speeds"></div>
+  <div class="nav">
+    <button onclick="go(cur-1)">◀</button>
+    <button class="go" id="playBtn" onclick="togglePlay()">🔊 朗读</button>
+    <button onclick="go(cur+1)">▶</button>
+    <button class="fsbtn" onclick="toggleFs()" title="全屏">⛶</button>
+    <button onclick="openList()" title="选句">☰</button>
+  </div>
+  <div class="sp" id="sp"></div>
 </footer>
-<div class="mask" id="mask"><div class="sheet"><h3>选择句子 <span>点一下直接跳到那一句</span></h3><div class="list" id="list"></div></div></div>
-<div class="toast" id="toast"></div>
+
+<!-- 选句弹层 -->
+<div class="overlay" id="overlay" onclick="if(event.target===this)closeList()">
+  <div class="panel">
+    <h3>📋 选择句子</h3>
+    <div id="list"></div>
+  </div>
+</div>
+
+<div class="tip" id="tip"></div>
+
 <script>
-var rawData=[
-'大家好！|dà jiā hǎo',
-'我是一年级3班的张糈瑾，今天我是小小美术讲解员。|wǒ shì yī nián jí sān bān de zhāng xǔ jǐn jīn tiān wǒ shì xiǎo xiǎo měi shù jiǎng jiě yuán',
-'今天，我要带大家欣赏保罗·克利的作品——《东方游乐花园》。|jīn tiān wǒ yào dài dà jiā xīn shǎng bǎo luó kè lì de zuò pǐn dōng fāng yóu lè huā yuán',
-'请大家仔细看一看！|qǐng dà jiā zǐ xì kàn yī kàn',
-'画里有一座座小小的房子，有的高，有的矮，方方的窗户好像藏在花园里面。|huà lǐ yǒu yī zuò zuò xiǎo xiǎo de fáng zi yǒu de gāo yǒu de ǎi fāng fāng de chuāng hù hǎo xiàng cáng zài huā yuán lǐ miàn',
-'弯弯的小路从房子旁边走过，一直通向远处。|wān wān de xiǎo lù cóng fáng zi páng biān zǒu guò yī zhí tōng xiàng yuǎn chù',
-'房子周围有黄黄的、粉粉的、绿绿的颜色，像开满了小花。|fáng zi zhōu wéi yǒu huáng huáng de fěn fěn de lǜ lǜ de yán sè xiàng kāi mǎn le xiǎo huā',
-'细细的线条和点点的颜色，就像花园里的小草、树叶，还有轻轻飘动的风。|xì xì de xiàn tiáo hé diǎn diǎn de yán sè jiù xiàng huā yuán lǐ de xiǎo cǎo shù yè hái yǒu qīng qīng piāo dòng de fēng',
-'它们在一起，好像正在快乐地玩耍。|tā men zài yī qǐ hǎo xiàng zhèng zài kuài lè de wán shuǎ',
-'保罗·克利画画的时候，不像拍照一样把东西画得一模一样。|bǎo luó kè lì huà huà de shí hòu bù xiàng pāi zhào yī yàng bǎ dōng xi huà de yī mú yī yàng',
-'他用简单的形状、漂亮的颜色，还有涂涂抹抹的方法，画出了心里奇妙的花园。|tā yòng jiǎn dān de xíng zhuàng piào liang de yán sè hái yǒu tú tú mǒ mǒ de fāng fǎ huà chū le xīn lǐ qí miào de huā yuán',
-'这里一块黄，那里一块粉，有的地方轻轻点一点，有的地方厚厚地涂一涂，画面看起来又丰富又有趣。|zhè lǐ yī kuài huáng nà lǐ yī kuài fěn yǒu de dì fāng qīng qīng diǎn yī diǎn yǒu de dì fāng hòu hòu de tú yī tú huà miàn kàn qǐ lái yòu fēng fù yòu yǒu qù',
-'今天我们学习《涂涂抹抹的快乐》。|jīn tiān wǒ men xué xí tú tú mǒ mǒ de kuài lè',
-'原来画画不一定非要画得很整齐，我们可以大胆地选颜色，在纸上涂一涂、抹一抹，让颜色一起玩耍。|yuán lái huà huà bù yī dìng fēi yào huà de hěn zhěng qí wǒ men kě yǐ dà dǎn de xuǎn yán sè zài zhǐ shàng tú yī tú mǒ yī mǒ ràng yán sè yī qǐ wán shuǎ',
-'看着颜色在纸上慢慢变化，就是一件特别快乐的事情。|kàn zhe yán sè zài zhǐ shàng màn màn biàn huà jiù shì yī jiàn tè bié kuài lè de shì qíng',
-'我们也可以拿起画笔，大胆地涂，开心地抹，画出自己心里那座美丽又奇妙的花园。|wǒ men yě kě yǐ ná qǐ huà bǐ dà dǎn de tú kāi xīn de mǒ huà chū zì jǐ xīn lǐ nà zuò měi lì yòu qí miào de huā yuán',
-'我的讲解完毕，谢谢大家！|wǒ de jiǎng jiě wán bì xiè xie dà jiā'
+var data=[
+["dà jiā hǎo","大家好！"],
+["wǒ shì yī nián jí sān bān de zhāng xǔ jǐn ， jīn tiān wǒ shì xiǎo xiǎo měi shù jiǎng jiě yuán 。","我是一年级3班的张糈瑾，今天我是小小美术讲解员。"],
+["jīn tiān ， wǒ yào dài dà jiā xīn shǎng bǎo luó · kè lì de zuò pǐn ——《 dōng fāng yóu lè huā yuán 》。","今天，我要带大家欣赏保罗·克利的作品——《东方游乐花园》。"],
+["qǐng dà jiā zǐ xì kàn yī kàn ！","请大家仔细看一看！"],
+["huà lǐ yǒu yī zuò zuò xiǎo xiǎo de fáng zi ， yǒu de gāo ， yǒu de ǎi ， fāng fāng de chuāng hù hǎo xiàng cáng zài huā yuán lǐ miàn 。","画里有一座座小小的房子，有的高，有的矮，方方的窗户好像藏在花园里面。"],
+["wān wān de xiǎo lù cóng fáng zi páng biān zǒu guò ， yī zhí tōng xiàng yuǎn chù 。","弯弯的小路从房子旁边走过，一直通向远处。"],
+["fáng zi zhōu wéi yǒu huáng huáng de 、 fěn fěn de 、 lǜ lǜ de yán sè ， xiàng kāi mǎn le xiǎo huā 。","房子周围有黄黄的、粉粉的、绿绿的颜色，像开满了小花。"],
+["xì xì de xiàn tiáo hé diǎn diǎn de yán sè ， jiù xiàng huā yuán lǐ de xiǎo cǎo 、 shù yè ， hái yǒu qīng qīng piāo dòng de fēng 。","细细的线条和点点的颜色，就像花园里的小草、树叶，还有轻轻飘动的风。"],
+["tā men zài yī qǐ ， hǎo xiàng zhèng zài kuài lè de wán shuǎ 。","它们在一起，好像正在快乐地玩耍。"],
+["bǎo luó · kè lì huà huà de shí hòu ， bù xiàng pāi zhào yī yàng bǎ dōng xi huà de yī mú yī yàng 。","保罗·克利画画的时候，不像拍照一样把东西画得一模一样。"],
+["tā yòng jiǎn dān de xíng zhuàng 、 piào liang de yán sè ， hái yǒu tú tú mǒ mǒ de fāng fǎ ， huà chū le xīn lǐ qí miào de huā yuán 。","他用简单的形状、漂亮的颜色，还有涂涂抹抹的方法，画出了心里奇妙的花园。"],
+["zhè lǐ yī kuài huáng ， nà lǐ yī kuài fěn ， yǒu de dì fāng qīng qīng diǎn yī diǎn ， yǒu de dì fāng hòu hòu de tú yī tú ， huà miàn kàn qǐ lái yòu fēng fù yòu yǒu qù 。","这里一块黄，那里一块粉，有的地方轻轻点一点，有的地方厚厚地涂一涂，画面看起来又丰富又有趣。"],
+["jīn tiān wǒ men xué xí 《 tú tú mǒ mǒ de kuài lè 》。","今天我们学习《涂涂抹抹的快乐》。"],
+["yuán lái huà huà bù yī dìng fēi yào huà de hěn zhěng qí ， wǒ men kě yǐ dà dǎn de xuǎn yán sè ， zài zhǐ shàng tú yī tú 、 mǒ yī mǒ ， ràng yán sè yī qǐ wán shuǎ 。","原来画画不一定非要画得很整齐，我们可以大胆地选颜色，在纸上涂一涂、抹一抹，让颜色一起玩耍。"],
+["kàn zhe yán sè zài zhǐ shàng màn màn biàn huà ， jiù shì yī jiàn tè bié kuài lè de shì qíng 。","看着颜色在纸上慢慢变化，就是一件特别快乐的事情。"],
+["wǒ men yě kě yǐ ná qǐ huà bǐ ， dà dǎn de tú ， kāi xīn de mǒ ， huà chū zì jǐ xīn lǐ nà zuò měi lì yòu qí miào de huā yuán 。","我们也可以拿起画笔，大胆地涂，开心地抹，画出自己心里那座美丽又奇妙的花园。"],
+["wǒ de jiǎng jiě wán bì ， xiè xie dà jiā ！","我的讲解完毕，谢谢大家！"]
 ];
-var TOTAL=17,sentences=[],cur=0,playing=false,paused=false,rate=1,utter=null;
-function parseRaw(){sentences=rawData.slice(0,TOTAL).map(function(line){var parts=line.split('|');var han=(parts[0]||'').trim();var pyArr=(parts[1]||'').trim().split(/\s+/);var chars=[],idx=0;for(var i=0;i<han.length;i++){var ch=han[i];if(/[，。？！、；：""''（）《》…—·]/.test(ch)){chars.push({c:ch,p:null});}else{chars.push({c:ch,p:pyArr[idx]||''});idx++;}}return{han:han,chars:chars};})}
-parseRaw();
-var swipe=document.getElementById('swipe'),bar=document.getElementById('bar'),cnt=document.getElementById('cnt'),state=document.getElementById('state'),toast=document.getElementById('toast');
-function showToast(msg){toast.textContent=msg;toast.classList.add('show');setTimeout(function(){toast.classList.remove('show')},1800)}
-function renderSent(){var s=sentences[cur];var html='<div class="sent"><div class="sent-inner">';s.chars.forEach(function(ch){if(ch.p===null)html+='<span class="punc">'+ch.c+'</span>';else html+='<ruby><rb>'+ch.c+'</rb><rt>'+(ch.p||'?')+'</rt></ruby>';});html+='</div></div>';swipe.innerHTML=html;cnt.textContent='第 '+(cur+1)+' / '+TOTAL+' 句';bar.style.width=((cur+1)/TOTAL*100)+'%'}
-function renderList(){var h='';sentences.forEach(function(s,i){h+='<div class="item'+(i===cur?' cur':'')+'" data-i="'+i+'"><div class="n">'+(i+1)+'</div><div class="t">'+s.han+'</div></div>';});document.getElementById('list').innerHTML=h}
-function go(i){if(i<0)i=0;if(i>=TOTAL)i=TOTAL-1;cur=i;renderSent();renderList();state.textContent='第 '+(cur+1)+' 句'}
-function speak(){if(!window.speechSynthesis){showToast('你的浏览器不支持朗读');return}speechSynthesis.cancel();var s=sentences[cur];utter=new SpeechSynthesisUtterance(s.han);utter.lang='zh-CN';utter.rate=rate;utter.pitch=1;var rbs=swipe.querySelectorAll('rb'),idx=0;utter.onboundary=function(e){if(e.name==='word'&&idx<rbs.length){swipe.querySelectorAll('ruby').forEach(function(r){r.classList.remove('on')});var r=rbs[idx].parentElement;if(r)r.classList.add('on');idx++;}};utter.onend=function(){playing=false;paused=false;swipe.querySelectorAll('ruby').forEach(function(r){r.classList.remove('on')});state.textContent='读完了'};utter.onerror=function(){playing=false;state.textContent='出错了'};speechSynthesis.speak(utter);playing=true;paused=false;state.textContent='🔊 正在朗读…'}
-document.getElementById('play').onclick=function(){if(paused&&utter){speechSynthesis.resume();paused=false;playing=true;state.textContent='🔊 继续朗读…'}else speak()};
-document.getElementById('pause').onclick=function(){if(playing&&!paused){speechSynthesis.pause();paused=true;state.textContent='⏸ 已暂停'}};
-document.getElementById('prev').onclick=function(){go(cur-1)};
-document.getElementById('next').onclick=function(){go(cur+1)};
-var sx=0;swipe.addEventListener('touchstart',function(e){sx=e.touches[0].clientX});swipe.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50){dx<0?go(cur+1):go(cur-1)}});
-var mask=document.getElementById('mask');document.getElementById('btnList').onclick=function(){renderList();mask.classList.add('show')};mask.onclick=function(e){if(e.target===mask)mask.classList.remove('show')};document.getElementById('list').onclick=function(e){var it=e.target.closest('.item');if(it){go(parseInt(it.dataset.i));mask.classList.remove('show')}};
-var speeds=[0.4,0.6,0.8,1,1.2,1.5,1.8,2.0],spEl=document.getElementById('speeds');speeds.forEach(function(s){var b=document.createElement('div');b.className='sp'+(s===1?' on':'');b.textContent=s+'x';b.onclick=function(){rate=s;spEl.querySelectorAll('.sp').forEach(function(x){x.classList.remove('on')});b.classList.add('on');showToast('倍速：'+s+'x')};spEl.appendChild(b)});
-function enterFS(){var el=document.documentElement;if(el.requestFullscreen)el.requestFullscreen();else if(el.webkitRequestFullscreen)el.webkitRequestFullscreen()}document.getElementById('fs').onclick=enterFS;window.addEventListener('orientationchange',function(){setTimeout(function(){if(window.innerWidth>window.innerHeight)enterFS()},300)});
-renderSent();
+
+var TOTAL=data.length, cur=0, rate=1, playing=false, paused=false, u=null, resumeIdx=0;
+var stage=document.getElementById('stage'), bar=document.getElementById('bar'), cnt=document.getElementById('cnt'), st=document.getElementById('st'), tip=document.getElementById('tip'), playBtn=document.getElementById('playBtn');
+
+function say(m){tip.innerHTML=m;tip.style.display='block';clearTimeout(tip.timer);tip.timer=setTimeout(function(){tip.style.display='none'},2200)}
+
+function render(){
+  var pys=data[cur][0].split(/\s+/), hz=data[cur][1], pi=0, html='<div class="sent"><div class="line" style="font-size:clamp(24px,7vw,46px)">';
+  for(var i=0;i<hz.length;i++){
+    var c=hz[i];
+    if(/[，。！？、；：《》·—…""''（）]/.test(c)){html+='<span class="pu">'+c+'</span>';}
+    else{html+='<span class="z"><span class="py">'+(pys[pi]||'')+'</span><span class="hz">'+c+'</span></span>';pi++;}
+  }
+  html+='</div></div>';
+  stage.innerHTML=html;
+  cnt.textContent='第 '+(cur+1)+' / '+TOTAL+' 句';
+  bar.style.width=((cur+1)/TOTAL*100)+'%';
+  st.textContent='点 🔊 开始跟读';
+  playing=false; paused=false; playBtn.textContent='🔊 朗读';
+}
+
+function go(i){
+  if(window.speechSynthesis)speechSynthesis.cancel();
+  cur=Math.max(0,Math.min(TOTAL-1,i)); resumeIdx=0; render();
+}
+
+function speakFrom(idx){
+  if(!window.speechSynthesis){say('浏览器不支持朗读<br>换 Safari 或 Chrome');return}
+  speechSynthesis.cancel();
+  var s=data[cur][1], pys=data[cur][0].split(/\s+/);
+  u=new SpeechSynthesisUtterance(s);
+  u.lang='zh-CN'; u.rate=rate; u.pitch=1.05;
+  var zs=stage.querySelectorAll('.z'), k=idx||0;
+  if(k>0){for(var x=0;x<k;x++)zs[x]&&zs[x].classList.add('act');}
+  u.onboundary=function(e){
+    if(e.name==='word'&&k<zs.length){
+      stage.querySelectorAll('.z').forEach(function(z){z.classList.remove('act','pop')});
+      var z=zs[k]; if(z){z.classList.add('act','pop')} k++;
+    }
+  };
+  u.onend=function(){stage.querySelectorAll('.z').forEach(function(z){z.classList.remove('act')});st.textContent='读完啦 👏';playing=false;paused=false;playBtn.textContent='🔊 朗读';resumeIdx=0};
+  u.onerror=function(){st.textContent='朗读中断了';playing=false;playBtn.textContent='🔊 朗读'};
+  speechSynthesis.speak(u);
+  playing=true; paused=false; playBtn.textContent='⏸ 暂停'; st.textContent='🔊 正在朗读…';
+}
+
+function togglePlay(){
+  if(!window.speechSynthesis){say('浏览器不支持朗读');return}
+  if(playing&&!paused){speechSynthesis.pause();paused=true;playBtn.textContent='▶ 继续';st.textContent='已暂停';}
+  else if(playing&&paused){speechSynthesis.resume();paused=false;playBtn.textContent='⏸ 暂停';st.textContent='🔊 继续朗读…';}
+  else{speakFrom(0);}
+}
+
+/* 左右滑动 */
+var sx=0;
+stage.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+stage.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50) dx<0?go(cur+1):go(cur-1);},{passive:true});
+
+/* 倍速 0.4x~2.0x */
+var sp=[0.4,0.6,0.8,1,1.3,1.6,2.0], spEl=document.getElementById('sp');
+sp.forEach(function(v){var b=document.createElement('b');b.textContent=v+'x';if(v===1)b.className='on';b.onclick=function(){rate=v;spEl.querySelectorAll('b').forEach(function(x){x.classList.remove('on')});b.classList.add('on');say('语速：'+v+'x')};spEl.appendChild(b);});
+
+/* 选句弹层 */
+function openList(){var html='';for(var i=0;i<TOTAL;i++){html+='<div class="it'+(i===cur?' on':'')+'" onclick="go('+i+');closeList()">第'+(i+1)+'句：'+data[i][1].substring(0,12)+'…</div>';}document.getElementById('list').innerHTML=html;document.getElementById('overlay').classList.add('on');}
+function closeList(){document.getElementById('overlay').classList.remove('on');}
+
+/* 全屏 */
+function toggleFs(){if(!document.fullscreenElement){document.documentElement.requestFullscreen().catch(function(){say('此浏览器不支持全屏')});}else{document.exitFullscreen();}}
+/* 横屏自动全屏 */
+window.addEventListener('orientationchange',function(){if(screen.orientation&&screen.orientation.angle%180!==0&&!document.fullscreenElement){document.documentElement.requestFullscreen().catch(function(){});}});
+
+/* 键盘 */
+document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);if(e.key===' '){e.preventDefault();togglePlay();}});
+
+render();
 </script>
 </body>
 </html>
