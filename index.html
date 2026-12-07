@@ -7,211 +7,306 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden}
-body{
- font-family:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",sans-serif;
- background:linear-gradient(170deg,#fff7f1,#ffe6ee 50%,#e8f1ff);
- color:#3a2f45;display:flex;flex-direction:column;
- font-size:clamp(17px,4.6vmin,34px);
-}
-:root{--scale:1}
-
+body{font-family:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",sans-serif;background:linear-gradient(170deg,#fff7f1,#ffe6ee 50%,#e8f1ff);color:#3a2f45;display:flex;flex-direction:column;font-size:clamp(17px,4.6vmin,34px)}
 header{flex:none;padding:10px 14px 8px;background:rgba(255,255,255,.6);border-bottom:1px solid rgba(228,84,122,.25)}
 header h1{font-size:1em;text-align:center;font-weight:800}
 header h1 small{display:block;font-size:.62em;color:#9a7d8c;font-weight:600;margin-top:3px}
 .bar{margin-top:7px;height:5px;border-radius:9px;background:#fff;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff8fab,#ffc6a5);transition:width .2s}
-.meta{display:flex;justify-content:space-between;font-size:.68em;color:#8a6f7e;margin-top:5px}
-
+.meta{display:flex;justify-content:space-between;font-size:.68em;color:#8a6f7e;margin-top:5px;padding:0 2px}
 main{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:6vmin 4vmin;min-height:0}
 #stage{width:100%;max-width:900px;text-align:center;touch-action:none}
-.sent{line-height:1.9}
-.line{
- display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;
- row-gap:.35em;column-gap:0;
-}
+.sent{line-height:2}
+.line{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;row-gap:.4em}
 .unit{display:inline-flex;flex-direction:column;align-items:center;margin-right:1em}
 .unit:last-child{margin-right:0}
-.py{
- font-size:1.15em;
- color:#e4547a;letter-spacing:0;
- margin-bottom:.05em;white-space:nowrap;
- transition:color .15s,transform .15s;
-}
-.hz{
- font-size:1em;font-weight:700;white-space:nowrap;
- transition:color .15s,transform .15s;
-}
-.unit.active .py,.unit.active .hz{color:#ff2e63;transform:scale(1.12)}
+.py{font-size:1.15em;color:#e4547a;line-height:1.2;white-space:nowrap;transition:background .12s,color .12s}
+.hz{font-size:1em;font-weight:700;line-height:1.2;white-space:nowrap;transition:background .12s,color .12s}
+.unit.active .py,.unit.active .hz{color:#fff;background:#e67e22;border-radius:4px;padding:0 .1em}
 .unit.done .py,.unit.done .hz{color:#b08a99}
-
-.preview{
- margin-top:1.2em;font-size:.55em;color:#a98b98;opacity:.85;
- max-width:100%;line-height:1.7;
-}
+.preview{margin-top:1.2em;font-size:.55em;color:#a98b98;opacity:.85;max-width:100%;line-height:1.7}
 .preview .line{row-gap:.2em}
 .preview .unit{margin-right:.5em}
-
+.preview .py{font-size:1.15em;color:#a98b98}
+.preview .hz{font-size:1em;color:#a98b98;font-weight:700}
 footer{flex:none;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.72);border-top:1px solid rgba(228,84,122,.25)}
-.nav{display:flex;gap:7px;align-items:center}
+.nav{display:flex;gap:6px;align-items:center}
 button{min-height:44px;border:1px solid rgba(228,84,122,.35);background:#fff;border-radius:12px;font-size:.85em;font-weight:700;color:#3a2f45;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:3px;padding:0 10px}
 button:active{transform:scale(.95)}
 button.go{background:linear-gradient(135deg,#ffd7e3,#ffe9cd);border-color:#ffc2d3;flex:1}
+button.mini{padding:0 8px;font-size:.95em}
 .fsbtn{font-size:1.1em;padding:0 8px}
 .sp{display:flex;gap:5px;overflow-x:auto;margin-top:7px;padding:2px}
 .sp b{flex:none;padding:6px 11px;border:1px solid rgba(228,84,122,.35);border-radius:9px;background:#fff;font-size:.7em;font-weight:700;color:#8a6f7e;cursor:pointer}
 .sp b.on{background:#3a2f45;color:#fff;border-color:transparent}
-
 body.clean header,body.clean footer{display:none}
 body.clean main{padding:4vmin}
 body.clean .preview{display:none}
-body.clean .unit{margin-right:1em}
-
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20;display:none;align-items:flex-end}
 .overlay.on{display:flex}
 .panel{width:100%;max-height:65vh;background:#fff;border-radius:18px 18px 0 0;padding:16px;overflow-y:auto}
 .panel h3{font-size:.9em;margin-bottom:10px;text-align:center}
 .panel .it{padding:10px 12px;border-bottom:1px solid #eee;font-size:.75em;cursor:pointer;border-radius:8px}
-.panel .it:active{background:#fff0f5}
 .panel .it.on{background:#fff0f5;color:#e4547a;font-weight:700}
 .scale-hint{position:fixed;bottom:64px;left:50%;transform:translateX(-50%);background:rgba(58,47,69,.85);color:#fff;padding:6px 14px;border-radius:20px;font-size:.7em;opacity:0;transition:opacity .3s;pointer-events:none;z-index:8}
 .scale-hint.show{opacity:1}
 </style>
 </head>
 <body>
-
 <header>
- <h1>东方游乐花园<small>一年级3班 张糈瑾 · 拼音跟读</small></h1>
- <div class="bar"><i id="bar"></i></div>
- <div class="meta"><span id="cnt">第 1 / 17 句</span><span id="st">点 🔊 开始跟读</span></div>
+<h1>东方游乐花园<small>一年级3班 张糈瑾 · 拼音跟读</small></h1>
+<div class="bar"><i id="bar"></i></div>
+<div class="meta"><span id="cnt">第 1 / 17 句</span><span id="st">点 🔊 开始跟读</span></div>
 </header>
-
 <main>
- <div id="stage">
-   <div class="sent"><div class="line" id="line"></div></div>
-   <div class="preview" id="preview"></div>
- </div>
+<div id="stage">
+<div class="sent"><div class="line" id="line"></div></div>
+<div class="preview" id="preview"></div>
+</div>
 </main>
-
 <footer>
- <div class="nav">
-  <button onclick="go(cur-1)">◀</button>
-  <button class="go" id="playBtn" onclick="togglePlay()">🔊 朗读</button>
-  <button onclick="go(cur+1)">▶</button>
-  <button onclick="toggleClean()" title="清屏">🧹</button>
-  <button class="fsbtn" onclick="toggleFs()" title="全屏">⛶</button>
-  <button onclick="openList()" title="选句">☰</button>
- </div>
- <div class="sp" id="sp"></div>
+<div class="nav">
+<button onclick="go(cur-1)">◀</button>
+<button class="go" id="playBtn" onclick="togglePlay()">🔊 朗读</button>
+<button class="mini" onclick="speedDown()" title="高亮变慢">➖</button>
+<button class="mini" onclick="speedUp()" title="高亮变快">➕</button>
+<button onclick="go(cur+1)">▶</button>
+<button onclick="toggleClean()" title="清屏">🧹</button>
+<button class="fsbtn" onclick="toggleFs()" title="全屏">⛶</button>
+<button onclick="openList()" title="选句">☰</button>
+</div>
+<div class="sp" id="sp"></div>
 </footer>
-
 <div class="scale-hint" id="scaleHint">缩放 100%</div>
 <div class="overlay" id="overlay" onclick="if(event.target===this)closeList()">
- <div class="panel" onclick="event.stopPropagation()">
-  <h3>选择句子</h3><div id="list"></div>
- </div>
+<div class="panel" onclick="event.stopPropagation()"><h3>选择句子</h3><div id="list"></div></div>
 </div>
 
 <script>
-const data=[
- [["dōng","fāng","yóu","lè","huā","yuán"],"东方游乐花园"],
- [["huā","yuán","lǐ","yǒu","hěn","duō","hǎo","wán","de","dì","fāng"],"花园里有很多好玩的地方"],
- [["wǒ","men","kě","yǐ","zài","cǎo","dì","shàng","pǎo","bù"],"我们可以在草地上跑步"],
- [["yě","kě","yǐ","zài","shù","yīn","xià","kàn","shū"],"也可以在树荫下看书"],
- [["xiǎo","niǎo","zài","zhī","tóu","chàng","gē"],"小鸟在枝头唱歌"],
- [["hú","dié","zài","huā","cóng","zhōng","fēi","wǔ"],"蝴蝶在花丛中飞舞"],
- [["xiǎo","hé","shuǐ","qīng","qīng","de","liú","zhe"],"小河水晶晶地流着"],
- [["yú","ér","zài","shuǐ","lǐ","kuài","lè","yóu","yǒng"],"鱼儿在水里快乐游泳"],
- [["wǒ","ài","zhè","zuò","měi","lì","de","huā","yuán"],"我爱这座美丽的花园"],
- [["tài","yáng","nuǎn","nuǎn","de","zhào","zhe","dà","dì"],"太阳暖暖地照着大地"],
- [["fēng","ér","qīng","qīng","de","chuī","guò","liǎn","páng"],"风儿轻轻地吹过脸庞"],
- [["huā","er","men","zhēng","xiān","kǒng","hòu","de","kāi","fàng"],"花儿们争先恐后地开放"],
- [["wǒ","hé","tóng","xué","men","yì","qǐ","wán","shuǎ"],"我和同学们一起玩耍"],
- [["xiào","shēng","huí","dàng","zài","huā","yuán","měi","gè","jiǎo","luò"],"笑声回荡在花园每个角落"],
- [["zhè","shì","wǒ","men","kuài","lè","de","tóng","nián"],"这是我们快乐的童年"],
- [["dōng","fāng","yóu","lè","huā","yuán","zhēn","hǎo"],"东方游乐花园真好"],
- [["wǒ","yǒng","yuǎn","jì","de","zhè","piàn","huā","yuán"],"我永远记得这片花园"]
+var data=[
+{py:["dōng","fāng","yóu","lè","huā","yuán"],hz:"东方游乐花园。"},
+{py:["huā","yuán","lǐ","yǒu","hěn","duō","hǎo","wán","de","dì","fāng"],hz:"花园里有很多好玩的地方。"},
+{py:["wǒ","men","kě","yǐ","zài","cǎo","dì","shàng","pǎo","bù"],hz:"我们可以在草地上跑步。"},
+{py:["yě","kě","yǐ","zài","shù","yīn","xià","kàn","shū"],hz:"也可以在树荫下看书。"},
+{py:["xiǎo","niǎo","zài","zhī","tóu","chàng","gē"],hz:"小鸟在枝头唱歌。"},
+{py:["hú","dié","zài","huā","cóng","zhōng","fēi","wǔ"],hz:"蝴蝶在花丛中飞舞。"},
+{py:["xiǎo","hé","shuǐ","qīng","qīng","de","liú","zhe"],hz:"小河水晶晶地流着。"},
+{py:["yú","ér","zài","shuǐ","lǐ","kuài","lè","yóu","yǒng"],hz:"鱼儿在水里快乐游泳。"},
+{py:["wǒ","ài","zhè","zuò","měi","lì","de","huā","yuán"],hz:"我爱这座美丽的花园。"},
+{py:["tài","yáng","nuǎn","nuǎn","de","zhào","zhe","dà","dì"],hz:"太阳暖暖地照着大地。"},
+{py:["fēng","ér","qīng","qīng","de","chuī","guò","liǎn","páng"],hz:"风儿轻轻地吹过脸庞。"},
+{py:["huā","er","men","zhēng","xiān","kǒng","hòu","de","kāi","fàng"],hz:"花儿们争先恐后地开放。"},
+{py:["wǒ","hé","tóng","xué","men","yì","qǐ","wán","shuǎ"],hz:"我和同学们一起玩耍。"},
+{py:["xiào","shēng","huí","dàng","zài","huā","yuán","měi","gè","jiǎo","luò"],hz:"笑声回荡在花园每个角落。"},
+{py:["zhè","shì","wǒ","men","kuài","lè","de","tóng","nián"],hz:"这是我们快乐的童年。"},
+{py:["dōng","fāng","yóu","lè","huā","yuán","zhēn","hǎo"],hz:"东方游乐花园真好！"},
+{py:["wǒ","yǒng","yuǎn","jì","de","zhè","piàn","huā","yuán"],hz:"我永远记得这片花园。"}
 ];
-const TOTAL=data.length;
-let cur=0,rate=1,playing=false,paused=false,cleanMode=false,scale=1;
-let timer=null,idx=-1;
-const line=document.getElementById('line'),preview=document.getElementById('preview');
-const bar=document.getElementById('bar'),cnt=document.getElementById('cnt'),st=document.getElementById('st');
-const playBtn=document.getElementById('playBtn'),scaleHint=document.getElementById('scaleHint');
 
-function units(py,hz){
- const arr=[];const chars=[...hz];let pi=0;
- for(const c of chars){
-  if(/[，。！？、；：""''（）]/.test(c)){arr.push({p:'',h:c,punct:true});continue;}
-  arr.push({p:py[pi++]||'',h:c,punct:false});
- }
- return arr;
-}
+var TOTAL=data.length;
+var cur=0,rate=1.3,playing=false,paused=false,cleanMode=false,scale=1,autoMode=false;
+var timer=null,idx=0,offset=0;
+
+var line=document.getElementById('line');
+var preview=document.getElementById('preview');
+var bar=document.getElementById('bar');
+var cnt=document.getElementById('cnt');
+var st=document.getElementById('st');
+var playBtn=document.getElementById('playBtn');
+var scaleHint=document.getElementById('scaleHint');
+var stage=document.getElementById('stage');
+
 function renderLine(el,arr){
  el.innerHTML='';
- arr.forEach(u=>{
-  const d=document.createElement('div');d.className='unit';
-  const p=document.createElement('div');p.className='py';p.textContent=u.p;
-  const h=document.createElement('div');h.className='hz';h.textContent=u.h;
+ arr.forEach(function(u){
+  var d=document.createElement('div');d.className='unit';
+  var p=document.createElement('div');p.className='py';p.textContent=u.p;
+  var h=document.createElement('div');h.className='hz';h.textContent=u.h;
   d.appendChild(p);d.appendChild(h);el.appendChild(d);
  });
 }
+
+function makeArr(item){
+ var arr=[];
+ var chars=item.hz.split('');
+ var pi=0;
+ for(var i=0;i<chars.length;i++){
+  var c=chars[i];
+  if(/[。，！？、；：]/.test(c)){arr.push({p:'',h:c});}
+  else{arr.push({p:item.py[pi]||'',h:c});pi++;}
+ }
+ return arr;
+}
+
 function render(){
- const [py,hz]=data[cur];const arr=units(py,hz);
- renderLine(line,arr);
- cnt.textContent=`第 ${cur+1} / ${TOTAL} 句`;
+ renderLine(line,makeArr(data[cur]));
+ cnt.textContent='第 '+(cur+1)+' / '+TOTAL+' 句';
  bar.style.width=((cur+1)/TOTAL*100)+'%';
- if(cur+1<TOTAL){const [p2,h2]=data[cur+1];preview.innerHTML='<div style="text-align:center;margin-bottom:2px">下一句 ↓</div>';const pl=document.createElement('div');pl.className='line';renderLine(pl,units(p2,h2));preview.appendChild(pl);}
- else preview.innerHTML='';
- idx=-1;clearHighlight();
+ if(cur+1<TOTAL){
+  preview.innerHTML='<div style="text-align:center;margin-bottom:4px;font-size:.9em">下一句 ↓</div>';
+  var pl=document.createElement('div');pl.className='line';
+  renderLine(pl,makeArr(data[cur+1]));
+  preview.appendChild(pl);
+ }else{preview.innerHTML='';}
+ idx=0;clearAll();
 }
-function clearHighlight(){line.querySelectorAll('.unit').forEach(u=>u.classList.remove('active','done'))}
+
+function clearAll(){
+ var us=line.querySelectorAll('.unit');
+ for(var i=0;i<us.length;i++){us[i].classList.remove('active','done');}
+}
+
 function highlight(i){
- const us=line.querySelectorAll('.unit');us.forEach((u,j)=>{u.classList.toggle('active',j===i);u.classList.toggle('done',j<i)});
- const a=us[i];if(a)a.scrollIntoView({block:'nearest',behavior:'smooth'});
+ var us=line.querySelectorAll('.unit');
+ for(var j=0;j<us.length;j++){
+  us[j].classList.remove('active','done');
+  if(j<i){us[j].classList.add('done');}
+ }
+ if(us[i]){us[i].classList.add('active');}
 }
-function speakFrom(start=0){
- clearHighlight();idx=start-1;playing=true;paused=false;playBtn.textContent='⏸ 暂停';st.textContent='🔊 朗读中…';
- speechSynthesis.cancel();
- const [py,hz]=data[cur];const arr=units(py,hz);
- const step=()=>{
-  if(!playing)return;
-  idx++;
-  if(idx>=arr.length){playing=false;playBtn.textContent='🔊 重读';st.textContent='✅ 读完';return;}
-  if(arr[idx].punct){timer=setTimeout(step,180);return;}
-  highlight(idx);
-  const u=new SpeechSynthesisUtterance(arr[idx].h);
-  u.lang='zh-CN';u.rate=rate;u.pitch=1.05;
-  u.onend=()=>{if(playing)timer=setTimeout(step,90/rate)};
-  u.onerror=()=>{if(playing)timer=setTimeout(step,200)};
-  speechSynthesis.speak(u);
+
+function curInterval(){
+ return Math.max(80, Math.round(500/rate)+offset);
+}
+
+function speakSentence(){
+ if(!window.speechSynthesis){st.textContent='浏览器不支持朗读';return;}
+ speechSynthesis.cancel();clearInterval(timer);
+ playing=true;paused=false;
+ playBtn.textContent='⏸ 暂停';
+ st.textContent='🔊 朗读中…（间隔 '+curInterval()+'ms）';
+
+ var us=line.querySelectorAll('.unit');
+ idx=0;highlight(0);
+
+ var utter=new SpeechSynthesisUtterance(data[cur].hz);
+ utter.lang='zh-CN';
+ utter.rate=rate;
+ utter.pitch=1;
+
+ utter.onend=function(){
+  clearInterval(timer);
+  highlight(us.length);
+  if(autoMode && cur+1<TOTAL){
+   setTimeout(function(){go(cur+1);speakSentence();},500);
+  }else{
+   playing=false;
+   playBtn.textContent='🔊 朗读';
+   st.textContent=(autoMode&&cur+1>=TOTAL)?'🎉 全部读完！':'✅ 读完';
+  }
  };
- step();
+ utter.onerror=function(){
+  clearInterval(timer);
+  playing=false;playBtn.textContent='🔊 朗读';st.textContent='朗读中断';
+ };
+
+ speechSynthesis.speak(utter);
+
+ timer=setInterval(function(){
+  if(!playing||paused){return;}
+  idx++;
+  if(idx>=us.length){clearInterval(timer);return;}
+  highlight(idx);
+ }, curInterval());
 }
+
 function togglePlay(){
- if(!playing){speakFrom(0);return;}
- if(!paused){paused=true;speechSynthesis.pause();clearTimeout(timer);playBtn.textContent='▶ 继续';st.textContent='已暂停';}
- else{paused=false;speechSynthesis.resume();playBtn.textContent='⏸ 暂停';st.textContent='🔊 继续朗读…';}
+ if(!window.speechSynthesis){st.textContent='浏览器不支持朗读';return;}
+ if(!playing){autoMode=true;speakSentence();}
+ else if(!paused){
+  paused=true;speechSynthesis.pause();clearInterval(timer);
+  playBtn.textContent='▶ 继续';st.textContent='已暂停';
+ }else{
+  paused=false;speechSynthesis.resume();
+  playBtn.textContent='⏸ 暂停';st.textContent='🔊 继续朗读…';
+  var us=line.querySelectorAll('.unit');
+  timer=setInterval(function(){
+   if(!playing||paused){return;}
+   idx++;
+   if(idx>=us.length){clearInterval(timer);return;}
+   highlight(idx);
+  }, curInterval());
+ }
 }
-function go(n){speechSynthesis.cancel();clearTimeout(timer);playing=false;paused=false;cur=(n+TOTAL)%TOTAL;render();playBtn.textContent='🔊 朗读';st.textContent='点 🔊 开始跟读';}
+
+function speedUp(){offset=Math.min(300,offset+50);st.textContent='高亮间隔 '+curInterval()+'ms（更快）';}
+function speedDown(){offset=Math.max(-300,offset-50);st.textContent='高亮间隔 '+curInterval()+'ms（更慢）';}
+
+function go(n){
+ speechSynthesis.cancel();clearInterval(timer);
+ playing=false;paused=false;autoMode=false;
+ cur=(n+TOTAL)%TOTAL;
+ render();
+ playBtn.textContent='🔊 朗读';st.textContent='点 🔊 开始跟读';
+}
+
 function toggleClean(){cleanMode=!cleanMode;document.body.classList.toggle('clean',cleanMode);}
-function toggleFs(){const e=document.documentElement;if(!document.fullscreenElement)e.requestFullscreen().catch(()=>{});else document.exitFullscreen();}
-function openList(){let h='';for(let i=0;i<TOTAL;i++)h+=`<div class="it${i===cur?' on':''}" onclick="go(${i});closeList()">第${i+1}句：${data[i][1].slice(0,12)}…</div>`;document.getElementById('list').innerHTML=h;document.getElementById('overlay').classList.add('on');}
+
+function toggleFs(){
+ var e=document.documentElement;
+ if(!document.fullscreenElement){if(e.requestFullscreen){e.requestFullscreen();}}
+ else{if(document.exitFullscreen){document.exitFullscreen();}}
+}
+
+function openList(){
+ var h='';
+ for(var i=0;i<TOTAL;i++){
+  h+='<div class="it'+(i===cur?' on':'')+'" onclick="go('+i+');closeList()">第'+(i+1)+'句：'+data[i].hz+'</div>';
+ }
+ document.getElementById('list').innerHTML=h;
+ document.getElementById('overlay').classList.add('on');
+}
 function closeList(){document.getElementById('overlay').classList.remove('on');}
 
-let d0=null,s0=1;
-const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
-document.getElementById('stage').addEventListener('touchstart',e=>{if(e.touches.length===2){d0=dist(e.touches);s0=scale}},{passive:true});
-document.getElementById('stage').addEventListener('touchmove',e=>{if(e.touches.length===2&&d0){scale=Math.max(.55,Math.min(2.6,s0*dist(e.touches)/d0));document.documentElement.style.setProperty('--scale',scale);document.getElementById('stage').style.fontSize=`calc(clamp(17px,4.6vmin,34px) * ${scale})`;scaleHint.textContent='缩放 '+Math.round(scale*100)+'%';scaleHint.classList.add('show')}},{passive:true});
-document.getElementById('stage').addEventListener('touchend',e=>{if(e.touches.length<2){d0=null;setTimeout(()=>scaleHint.classList.remove('show'),700)}},{passive:true});
+var d0=null,s0=1;
+stage.addEventListener('touchstart',function(e){
+ if(e.touches.length===2){d0=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);s0=scale;}
+},{passive:true});
+stage.addEventListener('touchmove',function(e){
+ if(e.touches.length===2&&d0){
+  var d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+  scale=Math.max(0.55,Math.min(2.6,s0*d/d0));
+  stage.style.fontSize='calc(clamp(17px,4.6vmin,34px) * '+scale+')';
+  scaleHint.textContent='缩放 '+Math.round(scale*100)+'%';
+  scaleHint.classList.add('show');
+ }
+},{passive:true});
+stage.addEventListener('touchend',function(e){
+ if(e.touches.length<2){d0=null;setTimeout(function(){scaleHint.classList.remove('show');},700);}
+},{passive:true});
 
-let sx=0;
-document.getElementById('stage').addEventListener('touchstart',e=>{if(e.touches.length===1)sx=e.touches[0].clientX},{passive:true});
-document.getElementById('stage').addEventListener('touchend',e=>{if(e.changedTouches.length===1){const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>60)go(cur+(dx<0?1:-1))}},{passive:true});
+var sx=0;
+stage.addEventListener('touchstart',function(e){
+ if(e.touches.length===1){sx=e.touches[0].clientX;}
+},{passive:true});
+stage.addEventListener('touchend',function(e){
+ if(e.changedTouches.length===1){
+  var dx=e.changedTouches[0].clientX-sx;
+  if(Math.abs(dx)>60){go(cur+(dx<0?1:-1));}
+ }
+},{passive:true});
 
-const rates=[.4,.6,.8,1,1.3,1.6,2],spEl=document.getElementById('sp');
-rates.forEach(v=>{const b=document.createElement('b');b.textContent=v+'x';if(v===1)b.className='on';b.onclick=()=>{rate=v;spEl.querySelectorAll('b').forEach(x=>x.classList.remove('on'));b.classList.add('on')};spEl.appendChild(b)});
+var rates=[0.4,0.6,0.8,1,1.3,1.6,2];
+var spEl=document.getElementById('sp');
+rates.forEach(function(v){
+ var b=document.createElement('b');b.textContent=v+'x';
+ if(v===1.3){b.className='on';}
+ b.onclick=function(){
+  rate=v;
+  var bs=spEl.querySelectorAll('b');
+  for(var i=0;i<bs.length;i++){bs[i].classList.remove('on');}
+  b.className='on';
+  if(playing){speakSentence();}
+ };
+ spEl.appendChild(b);
+});
 
-document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);if(e.key===' '){e.preventDefault();togglePlay()}});
+document.addEventListener('keydown',function(e){
+ if(e.key==='ArrowRight'){go(cur+1);}
+ if(e.key==='ArrowLeft'){go(cur-1);}
+ if(e.key===' '){e.preventDefault();togglePlay();}
+});
+
 render();
 </script>
 </body>
