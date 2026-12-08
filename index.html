@@ -2,266 +2,218 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=3,user-scalable=yes">
-<title>小小讲解员-东方游乐花园 </title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>东方游乐花园 · 拼音朗读</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;overflow:hidden;font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:linear-gradient(135deg,#fdf6f0 0%,#fce4ec 50%,#e8f5e9 100%);color:#3a2f45}
-body{display:flex;flex-direction:column}
-header{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,0,0,.08);z-index:10;flex-shrink:0}
-header h1{font-size:16px;font-weight:700;color:#e4547a}
-.header-btns{display:flex;gap:8px;align-items:center}
-.header-btns button{background:rgba(228,84,122,.1);border:1px solid rgba(228,84,122,.25);color:#e4547a;padding:6px 12px;border-radius:8px;font-size:13px;cursor:pointer;min-height:36px;min-width:36px}
-main{flex:1;overflow:hidden;position:relative;display:flex;flex-direction:column}
-#scrollBox{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:20px 16px 60px}
-#viewport{transition:font-size .3s}
-.sentence{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 4px;margin:14px auto;max-width:100%;transition:all .45s cubic-bezier(.4,0,.2,1);opacity:.55;transform:scale(.78);cursor:pointer;padding:8px 12px;border-radius:14px;-webkit-user-select:none;user-select:none}
-.sentence.done{opacity:.35;transform:scale(.72)}
-.sentence.active{opacity:1;transform:scale(1.08);z-index:2}
-.sentence.next{opacity:.55;transform:scale(.75)}
-.unit{display:inline-flex;flex-direction:column;align-items:center;line-height:1.2;margin:0 1px}
-.py{font-size:1.15em;color:#888;font-weight:400;letter-spacing:.5px;transition:all .3s}
-.hz{font-size:1em;color:#3a2f45;font-weight:500;transition:all .3s}
-.sentence.active .py{color:#e4547a;font-weight:900;font-size:1.2em}
-.sentence.active .hz{color:#3a2f45;font-weight:900;font-size:1.05em}
-footer{display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 14px;background:rgba(255,255,255,.9);border-top:1px solid rgba(0,0,0,.08);z-index:10;flex-shrink:0;flex-wrap:wrap}
-footer button{background:#e4547a;color:#fff;border:none;padding:8px 16px;border-radius:10px;font-size:14px;cursor:pointer;min-height:44px;min-width:44px;font-weight:600}
-footer button.sec{background:rgba(228,84,122,.15);color:#e4547a}
-#bar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#e4547a,#f4a261);transition:width .4s;z-index:100;width:0}
-body.clean header,body.clean footer{display:none}
-body.clean #scrollBox{padding-bottom:60px}
-#restoreBtn{position:fixed;bottom:20px;right:20px;z-index:9998;background:rgba(0,0,0,.5);color:#fff;border:none;padding:10px 16px;border-radius:10px;font-size:14px;display:none;cursor:pointer;min-height:44px}
-#exitFs{position:fixed;top:12px;right:12px;z-index:9999;background:rgba(0,0,0,.6);color:#fff;border:none;padding:8px 14px;border-radius:8px;font-size:13px;display:none;cursor:pointer;min-height:44px}
-#sentenceList{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(255,255,255,.97);z-index:999;overflow-y:auto;padding:20px 16px;display:none}
-#sentenceList h3{color:#e4547a;margin-bottom:14px;font-size:16px}
-#sentenceList .item{padding:12px 14px;border-radius:10px;margin-bottom:8px;cursor:pointer;font-size:15px;border:1px solid rgba(0,0,0,.06);line-height:1.5}
-#sentenceList .item.cur{background:rgba(228,84,122,.15);font-weight:700}
-#sentenceList .confirm-bar{position:sticky;bottom:0;background:rgba(255,255,255,.95);padding:12px 0 0;display:flex;gap:10px;justify-content:center;backdrop-filter:blur(10px)}
-#sentenceList .confirm-bar button{background:#e4547a;color:#fff;border:none;padding:10px 24px;border-radius:10px;font-size:15px;font-weight:600;min-height:44px;cursor:pointer}
-#sentenceList .confirm-bar button.cancel{background:rgba(0,0,0,.15)}
-@media screen and (orientation:landscape){
- #scrollBox{padding-bottom:20px !important;}
- .sentence{margin:8px auto;}
-}
+body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:linear-gradient(180deg,#fff5f7,#fdf6f0);color:#333;height:100vh;overflow:hidden;display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:rgba(255,255,255,.88);backdrop-filter:blur(8px);border-bottom:1px solid #f3d9df;z-index:20}
+header h1{font-size:17px;color:#c2185b;font-weight:800}
+.hbtn{border:none;background:#fff0f4;color:#c2185b;border-radius:10px;padding:8px 12px;font-size:16px;font-weight:700}
+#progress{height:3px;background:#f3d9df;position:relative;z-index:19}
+#bar{height:100%;width:0;background:#c2185b;transition:width .2s}
+#viewport{flex:1;position:relative;overflow:hidden;touch-action:none}
+#scrollBox{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:40vh 16px 40vh;scrollbar-width:none;display:flex;flex-direction:column;align-items:center;gap:34px}
+#scrollBox::-webkit-scrollbar{display:none}
+.sentence{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;max-width:96%;transform-origin:center center;transition:transform .35s,opacity .35s,filter .35s;opacity:.45;filter:blur(.3px);cursor:pointer}
+.sentence.done{transform:scale(.72);opacity:.38}
+.sentence.active{transform:scale(1.08);opacity:1;filter:none;font-weight:900}
+.sentence.next{transform:scale(.75);opacity:.5}
+.unit{display:inline-flex;flex-direction:column;align-items:center;margin:0 .12em;line-height:1.05}
+.py{font-size:1.15em;color:#c2185b;letter-spacing:.01em}
+.hz{font-size:1em;color:#2b2b2b}
+footer{display:flex;gap:10px;justify-content:center;align-items:center;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.92);border-top:1px solid #f3d9df;z-index:20}
+footer button{border:none;border-radius:12px;padding:10px 16px;font-size:15px;font-weight:800;background:#ffe4ec;color:#c2185b}
+footer button.main{background:#c2185b;color:#fff;min-width:110px}
+#restoreBtn{position:fixed;right:14px;bottom:90px;z-index:30;display:none;border:none;background:#c2185b;color:#fff;border-radius:50%;width:46px;height:46px;font-size:18px}
+#exitFs{position:fixed;right:14px;top:70px;z-index:30;display:none;border:none;background:#c2185b;color:#fff;border-radius:10px;padding:8px 12px}
+#sentenceList{position:fixed;inset:0;background:rgba(255,255,255,.97);z-index:40;display:none;padding:60px 16px 20px;overflow-y:auto}
+#sentenceList h3{color:#c2185b;margin-bottom:12px;text-align:center}
+#sentenceList .item{padding:10px 12px;border-bottom:1px solid #f6e2e7;font-size:15px;line-height:1.5}
+#sentenceList .item.cur{background:#fff0f4;color:#c2185b;font-weight:800}
+.confirm-bar{display:flex;gap:10px;margin-top:16px;position:sticky;bottom:0;background:#fff;padding:10px 0}
+.confirm-bar button{flex:1;border:none;border-radius:10px;padding:12px;background:#c2185b;color:#fff;font-weight:800;font-size:15px}
+.confirm-bar .cancel{background:#eee;color:#666}
+body.clean header,body.clean footer,body.clean #progress{display:none!important}
 </style>
 </head>
 <body>
-
-<div id="bar"></div>
 <header>
-<h1>🎡 东方游乐花园</h1>
-<div class="header-btns">
-<button onclick="event.stopPropagation();toggleClean()">🧹</button>
-<button onclick="event.stopPropagation();openList()">☰</button>
-</div>
+ <h1>🎡 东方游乐花园</h1>
+ <div><button class="hbtn" id="cleanBtn">🧹</button> <button class="hbtn" id="listBtn">☰</button></div>
 </header>
-
-<main>
-<div id="scrollBox"><div id="viewport"></div></div>
-</main>
-
+<div id="progress"><div id="bar"></div></div>
+<div id="viewport"><div id="scrollBox"></div></div>
 <footer>
-<button id="playBtn" onclick="event.stopPropagation();togglePlay()">▶ 播放</button>
-<button class="sec" onclick="event.stopPropagation();prev()">◀</button>
-<button class="sec" onclick="event.stopPropagation();next()">▶</button>
-<button class="sec" onclick="event.stopPropagation();changeRate()">速度 <span id="rateLabel">1x</span></button>
+ <button class="main" id="playBtn">▶ 播放</button>
+ <button id="prevBtn">◀</button>
+ <button id="nextBtn">▶</button>
+ <button id="rateBtn">速度 1x</button>
+ <button id="fsBtn">⛶</button>
 </footer>
-
-<button id="exitFs" onclick="exitFullscreen()">✕ 退出全屏</button>
-<button id="restoreBtn" onclick="toggleClean()">🧹 恢复</button>
-
+<button id="restoreBtn">↩</button>
+<button id="exitFs">退出全屏</button>
 <div id="sentenceList"></div>
 
 <script>
-var data=[
-{text:"大家好！",py:["dà","jiā","hǎo"]},
-{text:"我是一年级3班的张糈瑾，",py:["wǒ","shì","yī","nián","jí","sān","bān","de","zhāng","xǔ","jǐn"]},
-{text:"今天我是小小美术讲解员。",py:["jīn","tiān","wǒ","shì","xiǎo","xiǎo","měi","shù","jiǎng","jiě","yuán"]},
-{text:"今天，我要带大家欣赏保罗·克利的作品——《东方游乐花园》。",py:["jīn","tiān","wǒ","yào","dài","dà","jiā","xīn","shǎng","bǎo","luó","kè","lì","de","zuò","pǐn","dōng","fāng","yóu","lè","huā","yuán"]},
-{text:"请大家仔细看一看！",py:["qǐng","dà","jiā","zǐ","xì","kàn","yī","kàn"]},
-{text:"画里有一座座小小的房子，",py:["huà","lǐ","yǒu","yī","zuò","zuò","xiǎo","xiǎo","de","fáng","zi"]},
-{text:"有的高，有的矮，",py:["yǒu","de","gāo","yǒu","de","ǎi"]},
-{text:"方方的窗户好像藏在花园里面。",py:["fāng","fāng","de","chuāng","hu","hǎo","xiàng","cáng","zài","huā","yuán","lǐ","miàn"]},
-{text:"弯弯的小路从房子旁边走过，",py:["wān","wān","de","xiǎo","lù","cóng","fáng","zi","páng","biān","zǒu","guò"]},
-{text:"一直通向远处。",py:["yī","zhí","tōng","xiàng","yuǎn","chù"]},
-{text:"房子周围有黄黄的、粉粉的、绿绿的颜色，",py:["fáng","zi","zhōu","wéi","yǒu","huáng","huáng","de","fěn","fěn","de","lǜ","lǜ","de","yán","sè"]},
-{text:"像开满了小花。",py:["xiàng","kāi","mǎn","le","xiǎo","huā"]},
-{text:"细细的线条和点点的颜色，",py:["xì","xì","de","xiàn","tiáo","hé","diǎn","diǎn","de","yán","sè"]},
-{text:"就像花园里的小草、树叶，",py:["jiù","xiàng","huā","yuán","lǐ","de","xiǎo","cǎo","shù","yè"]},
-{text:"还有轻轻飘动的风。",py:["hái","yǒu","qīng","qīng","piāo","dòng","de","fēng"]},
-{text:"它们在一起，好像正在快乐地玩耍。",py:["tā","men","zài","yī","qǐ","hǎo","xiàng","zhèng","zài","kuài","lè","de","wán","shuǎ"]},
-{text:"保罗·克利画画的时候，",py:["bǎo","luó","kè","lì","huà","huà","de","shí","hou"]},
-{text:"不像拍照一样把东西画得一模一样。",py:["bù","xiàng","pāi","zhào","yī","yàng","bǎ","dōng","xi","huà","de","yī","mú","yī","yàng"]},
-{text:"他用简单的形状、漂亮的颜色，",py:["tā","yòng","jiǎn","dān","de","xíng","zhuàng","piào","liang","de","yán","sè"]},
-{text:"还有涂涂抹抹的方法，",py:["hái","yǒu","tú","tú","mǒ","mǒ","de","fāng","fǎ"]},
-{text:"画出了心里奇妙的花园。",py:["huà","chū","le","xīn","lǐ","qí","miào","de","huā","yuán"]},
-{text:"这里一块黄，那里一块粉，",py:["zhè","lǐ","yī","kuài","huáng","nà","lǐ","yī","kuài","fěn"]},
-{text:"有的地方轻轻点一点，",py:["yǒu","de","dì","fāng","qīng","qīng","diǎn","yī","diǎn"]},
-{text:"有的地方厚厚地涂一涂，",py:["yǒu","de","dì","fāng","hòu","hòu","de","tú","yī","tú"]},
-{text:"画面看起来又丰富又有趣。",py:["huà","miàn","kàn","qǐ","lái","yòu","fēng","fù","yòu","yǒu","qù"]},
-{text:"今天我们学习《涂涂抹抹的快乐》。",py:["jīn","tiān","wǒ","men","xué","xí","tú","tú","mǒ","mǒ","de","kuài","lè"]},
-{text:"原来画画不一定非要画得很整齐，",py:["yuán","lái","huà","huà","bù","yī","dìng","fēi","yào","huà","de","hěn","zhěng","qí"]},
-{text:"我们可以大胆地选颜色，",py:["wǒ","men","kě","yǐ","dà","dǎn","de","xuǎn","yán","sè"]},
-{text:"在纸上涂一涂、抹一抹，",py:["zài","zhǐ","shàng","tú","yī","tú","mǒ","yī","mǒ"]},
-{text:"让颜色一起玩耍。",py:["ràng","yán","sè","yī","qǐ","wán","shuǎ"]},
-{text:"看着颜色在纸上慢慢变化，",py:["kàn","zhe","yán","sè","zài","zhǐ","shàng","màn","màn","biàn","huà"]},
-{text:"就是一件特别快乐的事情。",py:["jiù","shì","yī","jiàn","tè","bié","kuài","lè","de","shì","qíng"]},
-{text:"我们也可以拿起画笔，",py:["wǒ","men","yě","kě","yǐ","ná","qǐ","huà","bǐ"]},
-{text:"大胆地涂，开心地抹，",py:["dà","dǎn","de","tú","kāi","xīn","de","mǒ"]},
-{text:"画出自己心里那座美丽又奇妙的花园。",py:["huà","chū","zì","jǐ","xīn","lǐ","nà","zuò","měi","lì","yòu","qí","miào","de","huā","yuán"]},
-{text:"我的讲解完毕，谢谢大家！",py:["wǒ","de","jiǎng","jiě","wán","bì","xiè","xiè","dà","jiā"]}
+const data=[
+{text:"大家好！"},
+{text:"我是一年级3班的张精瑾，"},
+{text:"今天我是小小美术讲解员。"},
+{text:"今天，我要带大家欣赏保罗·克利的作品——《东方游乐花园》。"},
+{text:"请大家仔细看一看，"},
+{text:"画面里是不是有很多奇怪又好玩的东西？"},
+{text:"先看中间，有一条弯弯的小路，"},
+{text:"像不像游乐场里绕来绕去的过山车轨道？"},
+{text:"路边有高高低低的房子，"},
+{text:"窗户亮着彩色的光，好像晚上也热闹极了。"},
+{text:"再往上看，天空里飘着星星和月亮，"},
+{text:"还有小鱼在云里游，鸟儿在花上飞。"},
+{text:"克利爷爷最喜欢把梦画出来，"},
+{text:"他不用很真的颜色，而用红、黄、蓝、绿一块块拼。"},
+{text:"你们看，这些方块、线条、圆点，"},
+{text:"合在一起就变成了一座会唱歌的花园。"},
+{text:"左边那片紫色，像葡萄架下凉凉的风；"},
+{text:"右边橙色像旋转木马转呀转。"},
+{text:"中间绿色小树一晃一晃，"},
+{text:"好像在跟我们招手说：快来玩呀！"},
+{text:"画家还藏了好多小秘密："},
+{text:"找找看，有没有一只猫？有没有一艘船？"},
+{text:"有没有你昨天做梦见过的怪兽？"},
+{text:"艺术不一定非要像照片一样真，"},
+{text:"它更像你把心里高兴的事，用颜色讲给大家听。"},
+{text:"所以我们看画的时候，可以闭眼想一想："},
+{text:"如果我走进这座东方游乐花园，"},
+{text:"我最想坐哪一个木马？最想摸哪一朵云？"},
+{text:"也许你会画出一座比这还奇妙的花园。"},
+{text:"今天我的讲解就到这里，"},
+{text:"谢谢大家，希望你们也爱上保罗·克利，"},
+{text:"爱上自己心里那座彩色游乐花园。"},
+{text:"再见！"}
 ];
+const pyMap={
+"大":"dà","家":"jiā","好":"hǎo","我":"wǒ","是":"shì","一":"yī","年":"nián","级":"jí","3":"sān","班":"bān","的":"de","张":"zhāng","精":"jīng","瑾":"jǐn","今":"jīn","天":"tiān","小":"xiǎo","美":"měi","术":"shù","讲":"jiǎng","解":"jiě","员":"yuán","要":"yào","带":"dài","大":"dà","家":"jiā","欣":"xīn","赏":"shǎng","保":"bǎo","罗":"luó","克":"kè","利":"lì","作":"zuò","品":"pǐn","东":"dōng","方":"fāng","游":"yóu","乐":"lè","花":"huā","园":"yuán","请":"qǐng","仔":"zǐ","细":"xì","看":"kàn","画":"huà","面":"miàn","里":"lǐ","弯":"wān","路":"lù","像":"xiàng","过":"guò","山":"shān","车":"chē","轨":"guǐ","道":"dào","边":"biān","高":"gāo","低":"dī","房":"fáng","子":"zi","窗":"chuāng","户":"hù","亮":"liàng","着":"zhe","彩":"cǎi","色":"sè","光":"guāng","晚":"wǎn","上":"shàng","热":"rè","闹":"nào","极":"jí","往":"wǎng","空":"kōng","飘":"piāo","星":"xīng","星":"xing","月":"yuè","鱼":"yú","云":"yún","鸟":"niǎo","飞":"fēi","爷":"yé","最":"zuì","喜":"xǐ","欢":"huān","把":"bǎ","梦":"mèng","画":"huà","出":"chū","来":"lái","真":"zhēn","颜":"yán","黄":"huáng","蓝":"lán","绿":"lǜ","块":"kuài","拼":"pīn","你":"nǐ","们":"men","方":"fāng","块":"kuài","线":"xiàn","条":"tiáo","圆":"yuán","点":"diǎn","合":"hé","起":"qǐ","变":"biàn","座":"zuò","会":"huì","唱":"chàng","歌":"gē","左":"zuǒ","片":"piàn","紫":"zǐ","葡":"pú","萄":"tao","架":"jià","下":"xià","凉":"liáng","风":"fēng","右":"yòu","橙":"chéng","旋":"xuán","木":"mù","马":"mǎ","转":"zhuàn","呀":"ya","晃":"huàng","招":"zhāo","手":"shǒu","说":"shuō","快":"kuài","玩":"wán","藏":"cáng","好":"hǎo","秘":"mì","密":"mì","找":"zhǎo","猫":"māo","艘":"sōu","船":"chuán","昨":"zuó","梦":"mèng","见":"jiàn","怪":"guài","兽":"shòu","艺":"yì","术":"shù","非":"fēi","照":"zhào","片":"piàn","样":"yàng","心":"xīn","高":"gāo","兴":"xìng","事":"shì","用":"yòng","听":"tīng","闭":"bì","眼":"yǎn","想":"xiǎng","如":"rú","果":"guǒ","走":"zǒu","进":"jìn","哪":"nǎ","个":"gè","摸":"mō","朵":"duǒ","也":"yě","还":"hái","奇":"qí","妙":"miào","到":"dào","这":"zhè","谢":"xiè","谢":"xie","爱":"ài","自":"zì","己":"jǐ","再":"zài","见":"jiàn"
+};
+const punct=/[，。！、？：；""''（）《》—·\s0-9]/;
+const rates=[0.4,0.6,0.8,1,1.3,1.6,2];
+let cur=0,rateIdx=3,rate=1,playing=false,cleanMode=false,scale=1,baseFs=22;
+let fallbackTimer=null,speakTimer=null,advanceLock=false,mySeq=0;
 
-var cur=0,playing=false,rate=1,cleanMode=false,selectedIdx=null;
-var rates=[0.4,0.6,0.8,1,1.3,1.6,2];
-var rateIdx=3;
-var scrollBox=document.getElementById('scrollBox');
-var viewport=document.getElementById('viewport');
-var playBtn=document.getElementById('playBtn');
-var bar=document.getElementById('bar');
-var baseFs=parseFloat(getComputedStyle(viewport).fontSize)||18;
-var scale=1,fallbackTimer=null,advanceLock=false,speakTimer=null;
+const $=id=>document.getElementById(id);
+const scrollBox=$('scrollBox'),viewport=$('viewport'),playBtn=$('playBtn');
 
-function build(){
- viewport.innerHTML='';
- data.forEach(function(d,i){
-  var s=document.createElement('div');
-  s.className='sentence';s.dataset.idx=i;
-  var pyIdx=0;
-  d.text.split('').forEach(function(ch){
-   if(/[，。！、？：；""（）《》—·\s]/.test(ch)){
-    var p=document.createElement('span');p.className='hz';p.textContent=ch;s.appendChild(p);return;
-   }
-   var u=document.createElement('div');u.className='unit';
-   var py=document.createElement('span');py.className='py';py.textContent=d.py[pyIdx]||'';pyIdx++;
-   var hz=document.createElement('span');hz.className='hz';hz.textContent=ch;
-   u.appendChild(py);u.appendChild(hz);s.appendChild(u);
-  });
-  s.addEventListener('click',function(e){e.stopPropagation();togglePlay();});
-  s.addEventListener('dblclick',function(e){e.stopPropagation();jumpAndPlay(i);});
-  viewport.appendChild(s);
- });
+function pinyinOf(ch){
+ if(pyMap[ch])return pyMap[ch];
+ const map={"一":"yī","不":"bù","了":"le","着":"zhe","的":"de","地":"de","得":"de"};
+ return map[ch]||ch;
 }
-
 function render(){
- var all=viewport.querySelectorAll('.sentence');
- all.forEach(function(s,i){s.classList.remove('active','done','next');if(i<cur)s.classList.add('done');if(i===cur)s.classList.add('active');if(i===cur+1)s.classList.add('next');});
- bar.style.width=((cur+1)/data.length*100)+'%';
-}
-
-function centerActive(){
- requestAnimationFrame(function(){
-  var active=viewport.querySelector('.sentence.active');
-  if(!active)return;
-  var boxRect=scrollBox.getBoundingClientRect();
-  var activeRect=active.getBoundingClientRect();
-  var delta=(activeRect.top+activeRect.height/2)-(boxRect.top+boxRect.height/2);
-  scrollBox.scrollBy({top:delta,behavior:'smooth'});
+ scrollBox.innerHTML='';
+ data.forEach((d,i)=>{
+  const s=document.createElement('div');
+  s.className='sentence '+(i===cur?'active':i<cur?'done':i===cur+1?'next':'');
+  s.dataset.i=i;
+  for(const ch of d.text){
+   const u=document.createElement('span');u.className='unit';
+   const p=document.createElement('span');p.className='py';
+   const h=document.createElement('span');h.className='hz';h.textContent=ch;
+   if(punct.test(ch)){p.textContent='';u.style.width='.45em';}
+   else p.textContent=pinyinOf(ch);
+   u.appendChild(p);u.appendChild(h);s.appendChild(u);
+  }
+  s.onclick=e=>{e.stopPropagation();if(!playing)jump(i);};
+  s.ondblclick=e=>{e.stopPropagation();jumpAndPlay(i);};
+  scrollBox.appendChild(s);
  });
+ $('bar').style.width=((cur+1)/data.length*100)+'%';
 }
-
-function doSpeak(){
- if(!playing) return;
- try{speechSynthesis.cancel();}catch(e){}
+function centerActive(){
+ const el=scrollBox.querySelector('.sentence.active');if(!el)return;
+ const r=el.getBoundingClientRect(),vr=viewport.getBoundingClientRect();
+ const delta=(r.top+r.height/2)-(vr.top+vr.height/2);
+ scrollBox.scrollTop+=delta;
+}
+function clearTimers(){
  if(fallbackTimer){clearTimeout(fallbackTimer);fallbackTimer=null;}
  if(speakTimer){clearTimeout(speakTimer);speakTimer=null;}
- advanceLock=false;
-
- var txt=data[cur].text.replace(/[，。！、？：；""（）《》—·\s]/g,'');
- var utter=new SpeechSynthesisUtterance(txt);
- utter.lang='zh-CN';utter.rate=rate;
- utter.onend=function(){if(advanceLock)return;advanceLock=true;doAdvance();};
- utter.onerror=function(){if(advanceLock)return;advanceLock=true;doAdvance();};
-
- // 50ms延迟：兼容华为等引擎cancel后需要短暂释放
- speakTimer=setTimeout(function(){
-  if(!playing) return;
-  speechSynthesis.speak(utter);
-  var ms=Math.max(800,txt.length/2/rate*1000);
-  fallbackTimer=setTimeout(function(){if(advanceLock)return;advanceLock=true;doAdvance();},ms);
- },50);
 }
-
-function doAdvance(){
+function safeAdvance(idx){
+ if(idx!==cur||advanceLock)return;
+ advanceLock=true;clearTimers();
+ if(cur<data.length-1){cur++;render();requestAnimationFrame(centerActive);if(playing)doSpeak();}
+ else{playing=false;playBtn.textContent='▶ 播放';try{speechSynthesis.cancel();}catch(e){}}
+}
+function plainText(t){return t.replace(punct,'');}
+function doSpeak(){
  if(!playing)return;
- cur++;
- if(cur>=data.length){cur=0;playing=false;playBtn.textContent='▶ 播放';render();centerActive();try{speechSynthesis.cancel();}catch(e){}if(fallbackTimer){clearTimeout(fallbackTimer);fallbackTimer=null;}if(speakTimer){clearTimeout(speakTimer);speakTimer=null;}return;}
- render();
- centerActive();
- doSpeak();
+ clearTimers();advanceLock=false;
+ try{speechSynthesis.cancel();}catch(e){}
+ const idx=cur,seq=++mySeq;
+ const txt=plainText(data[idx].text);
+ const u=new SpeechSynthesisUtterance(txt);
+ u.lang='zh-CN';u.rate=rate;u.pitch=1;
+ u.onend=()=>safeAdvance(idx);
+ u.onerror=()=>safeAdvance(idx);
+ let spoken=false;
+ try{speechSynthesis.speak(u);spoken=speechSynthesis.speaking||speechSynthesis.pending;}catch(e){}
+ if(!spoken){
+  speakTimer=setTimeout(()=>{
+   if(!playing||seq!==mySeq)return;
+   try{speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}
+  },30);
+ }
+ const ms=Math.max(800,txt.length/2/rate*1000+300);
+ fallbackTimer=setTimeout(()=>{if(seq===mySeq)safeAdvance(idx);},ms);
 }
-
-function jumpAndPlay(i){
- cur=i;playing=true;playBtn.textContent='⏸ 暂停';
- advanceLock=false;
- render();
- centerActive();
- doSpeak();
-}
-
 function togglePlay(){
  if(playing){
-  playing=false;playBtn.textContent='▶ 播放';
+  playing=false;playBtn.textContent='▶ 播放';clearTimers();advanceLock=false;
   try{speechSynthesis.cancel();}catch(e){}
-  if(fallbackTimer){clearTimeout(fallbackTimer);fallbackTimer=null;}
-  if(speakTimer){clearTimeout(speakTimer);speakTimer=null;}
-  advanceLock=false;
  }else{
-  playing=true;playBtn.textContent='⏸ 暂停';
-  advanceLock=false;
-  doSpeak();
+  playing=true;playBtn.textContent='⏸ 暂停';advanceLock=false;doSpeak();
  }
 }
-
-document.addEventListener('click',function(e){
- if(e.target.closest('header')||e.target.closest('footer')||e.target.closest('.sentence')||e.target.closest('#sentenceList')||e.target.closest('#restoreBtn')||e.target.closest('#exitFs'))return;
- togglePlay();
-});
-
-function prev(){if(cur>0){cur--;render();centerActive();}}
-function next(){if(cur<data.length-1){cur++;render();centerActive();}}
-function changeRate(){rateIdx=(rateIdx+1)%rates.length;rate=rates[rateIdx];document.getElementById('rateLabel').textContent=rate+'x';if(playing)doSpeak();}
-function toggleClean(){cleanMode=!cleanMode;document.body.classList.toggle('clean',cleanMode);document.getElementById('restoreBtn').style.display=cleanMode?'block':'none';}
-
+function jump(i){cur=Math.max(0,Math.min(data.length-1,i));render();requestAnimationFrame(centerActive);}
+function jumpAndPlay(i){const was=playing;playing=false;clearTimers();try{speechSynthesis.cancel();}catch(e){}jump(i);playing=true;playBtn.textContent='⏸ 暂停';doSpeak();}
+function changeRate(){rateIdx=(rateIdx+1)%rates.length;rate=rates[rateIdx];$('rateBtn').textContent='速度 '+rate+'x';if(playing)doSpeak();}
+function toggleClean(){cleanMode=!cleanMode;document.body.classList.toggle('clean',cleanMode);$('restoreBtn').style.display=cleanMode?'block':'none';}
 function openList(){
- selectedIdx=cur;
- var sl=document.getElementById('sentenceList');
- sl.style.display='block';
- sl.innerHTML='<h3>选择句子（点击选中，再点确认）</h3>';
- data.forEach(function(d,i){
-  var div=document.createElement('div');
-  div.className='item'+(i===cur?' cur':'');
-  div.textContent=(i+1)+'. '+d.text;
-  div.onclick=function(){selectedIdx=i;sl.querySelectorAll('.item').forEach(function(el){el.classList.remove('cur');});div.classList.add('cur');};
-  sl.appendChild(div);
- });
- var bar2=document.createElement('div');bar2.className='confirm-bar';
- var ok=document.createElement('button');ok.textContent='✓ 从这句开始播放';
- ok.onclick=function(){sl.style.display='none';jumpAndPlay(selectedIdx);};
- var cancel=document.createElement('button');cancel.className='cancel';cancel.textContent='取消';
- cancel.onclick=function(){sl.style.display='none';};
- bar2.appendChild(ok);bar2.appendChild(cancel);sl.appendChild(bar2);
+ const sl=$('sentenceList');sl.style.display='block';sl.innerHTML='<h3>选句播放</h3>';
+ let sel=cur;
+ data.forEach((d,i)=>{const div=document.createElement('div');div.className='item'+(i===cur?' cur':'');div.textContent=(i+1)+'. '+d.text;div.onclick=()=>{sel=i;sl.querySelectorAll('.item').forEach(x=>x.classList.remove('cur'));div.classList.add('cur');};sl.appendChild(div);});
+ const bar=document.createElement('div');bar.className='confirm-bar';
+ const ok=document.createElement('button');ok.textContent='✓ 从这句播放';ok.onclick=()=>{sl.style.display='none';jumpAndPlay(sel);};
+ const ca=document.createElement('button');ca.className='cancel';ca.textContent='取消';ca.onclick=()=>sl.style.display='none';
+ bar.append(ok,ca);sl.appendChild(bar);
 }
+function fullscreen(){const v=viewport;if(v.requestFullscreen)v.requestFullscreen().then(()=>$('exitFs').style.display='block');else if(v.webkitRequestFullscreen)v.webkitRequestFullscreen();}
+function exitFs(){if(document.exitFullscreen)document.exitFullscreen();else if(document.webkitExitFullscreen)document.webkitExitFullscreen();$('exitFs').style.display='none';}
 
-function exitFullscreen(){if(document.fullscreenElement)document.exitFullscreen();document.getElementById('exitFs').style.display='none';}
-document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement)document.getElementById('exitFs').style.display='none';});
+playBtn.onclick=e=>{e.stopPropagation();togglePlay();};
+$('prevBtn').onclick=e=>{e.stopPropagation();jump(cur-1);};
+$('nextBtn').onclick=e=>{e.stopPropagation();jump(cur+1);};
+$('rateBtn').onclick=e=>{e.stopPropagation();changeRate();};
+$('fsBtn').onclick=e=>{e.stopPropagation();fullscreen();};
+$('cleanBtn').onclick=e=>{e.stopPropagation();toggleClean();};
+$('listBtn').onclick=e=>{e.stopPropagation();openList();};
+$('restoreBtn').onclick=e=>{e.stopPropagation();toggleClean();};
+$('exitFs').onclick=e=>{e.stopPropagation();exitFs();};
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)$('exitFs').style.display='none';});
+document.addEventListener('click',e=>{if(e.target.closest('header,footer,.sentence,#sentenceList,#restoreBtn,#exitFs'))return;togglePlay();});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&playing){clearTimers();advanceLock=false;doSpeak();}});
 
-var startX=0,startY=0;
-scrollBox.addEventListener('touchstart',function(e){startX=e.touches[0].clientX;startY=e.touches[0].clientY;},{passive:true});
-scrollBox.addEventListener('touchmove',function(e){
- if(e.touches.length===2){e.preventDefault();var d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(this._lastDist){scale=Math.max(.55,Math.min(2.6,scale*(d/this._lastDist)));viewport.style.fontSize=(baseFs*scale)+'px';}this._lastDist=d;return;}
- var dx=e.touches[0].clientX-startX,dy=e.touches[0].clientY-startY;
- if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>60&&!playing){if(dx>0&&cur>0)prev();else if(dx<0&&cur<data.length-1)next();startX=e.touches[0].clientX;}
+let sx=0,sy=0,lastD=0;
+scrollBox.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
+scrollBox.addEventListener('touchmove',e=>{
+ if(e.touches.length===2){e.preventDefault();const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(lastD){scale=Math.max(.55,Math.min(2.6,scale*d/lastD));viewport.style.fontSize=(baseFs*scale)+'px';}lastD=d;return;}
+ const dx=e.touches[0].clientX-sx,dy=e.touches[0].clientY-sy;
+ if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>60&&!playing){dx>0?jump(cur-1):jump(cur+1);sx=e.touches[0].clientX;}
 },{passive:false});
-scrollBox.addEventListener('touchend',function(){this._lastDist=null;});
+scrollBox.addEventListener('touchend',()=>lastD=0);
 
-build();
 render();
-requestAnimationFrame(function(){
- requestAnimationFrame(function(){
-  centerActive();
- });
-});
+requestAnimationFrame(()=>requestAnimationFrame(centerActive));
+window.addEventListener('resize',()=>requestAnimationFrame(centerActive));
 </script>
 </body>
 </html>
